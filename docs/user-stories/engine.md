@@ -82,9 +82,9 @@ AS A player I WANT the simulator to compute the next generation of my grid using
 
 ### ENGINE-INFRA-001.1: Provide a Python runtime for engine execution
 
-**Architecture references**: `architecture/02-constraints.md` T-1; `architecture/07-deployment-view.md` §7.1, §7.2; `architecture/08-cross-cutting-concepts.md` §8.2; `architecture/09-architecture-decisions.md` ADR-001
+**Architecture references**: `architecture/02-constraints.md` T-1; `architecture/07-deployment-view.md` §7.1, §7.2; `architecture/08-cross-cutting-concepts.md` §8.2; `architecture/09-architecture-decisions.md` ADR-001; `Dockerfile`; `.github/workflows/ci.yml`
 
-The engine runs as part of the simulator host Python runtime. The data store is the `grids/` folder of plain text files, accessed by the interfaces and not by the engine. No separate engine service, database, or event infrastructure is introduced.
+The engine runs as part of the simulator host Python runtime. Docker is the build and test environment and does not change how the player runs the application. The data store is the `grids/` folder of plain text files, accessed by the interfaces and not by the engine. No separate engine service, database, or event infrastructure is introduced.
 
 #### Scenarios
 
@@ -118,6 +118,36 @@ The engine runs as part of the simulator host Python runtime. The data store is 
 * no database is required
 * event handling is not applicable because the architecture defines no events or queues
 * monitoring is limited to error reporting through the calling interface as defined by the architecture; no additional logging, metrics, or tooling is added
+
+##### SCENARIO 3: Docker image builds successfully and provides Python 3.12
+
+**Scenario ID**: ENGINE-INFRA-001.1-S3
+
+**GIVEN**
+* the repository contains a `Dockerfile`
+* Docker is available on the developer machine
+
+**WHEN**
+* a developer runs `docker build -t kata-tests .`
+
+**THEN**
+* the Docker image builds successfully
+* the image provides Python 3.12 for running the engine code in the build and test environment
+
+##### SCENARIO 4: Dependencies are installed during the build
+
+**Scenario ID**: ENGINE-INFRA-001.1-S4
+
+**GIVEN**
+* the repository contains `requirements.txt`
+* the `Dockerfile` installs dependencies during the image build
+
+**WHEN**
+* a developer builds the Docker image with `docker build -t kata-tests .`
+
+**THEN**
+* dependencies from `requirements.txt` are installed during the build
+* the built image contains the dependencies required to run the project tests
 
 ### ENGINE-BE-001.1: Compute next generation in the Rules Engine
 
@@ -284,9 +314,9 @@ AS A player I WANT grid files to be read and saved in a clear plain-text format 
 
 ### ENGINE-INFRA-002.1: Provide plain-text grid file storage for interfaces
 
-**Architecture references**: `architecture/02-constraints.md` T-1, T-4; `architecture/07-deployment-view.md` §7.1, §7.2; `architecture/08-cross-cutting-concepts.md` §8.2, §8.4; `architecture/09-architecture-decisions.md` ADR-001, ADR-002
+**Architecture references**: `architecture/02-constraints.md` T-1, T-4; `architecture/07-deployment-view.md` §7.1, §7.2; `architecture/08-cross-cutting-concepts.md` §8.2, §8.4; `architecture/09-architecture-decisions.md` ADR-001, ADR-002; `Dockerfile`; `.github/workflows/ci.yml`
 
-The data store is the `grids/` folder of plain text files. The engine parses and formats grid text but has no file I/O; interfaces read and write grid files.
+The data store is the `grids/` folder of plain text files. The engine parses and formats grid text but has no file I/O; interfaces read and write grid files. Docker is the build and test environment and does not change how the player runs the application.
 
 #### Scenarios
 
@@ -318,6 +348,36 @@ The data store is the `grids/` folder of plain text files. The engine parses and
 * no database is required
 * event handling is not applicable because the architecture defines no events or queues
 * monitoring and logging follow `architecture/08-cross-cutting-concepts.md` §8.2 and §8.4: errors are reported directly to the player through the calling interface; no logging requirement is specified and the engine cannot produce log output
+
+##### SCENARIO 3: Pytest discovers tests and imports source code in the container
+
+**Scenario ID**: ENGINE-INFRA-002.1-S3
+
+**GIVEN**
+* the `kata-tests` Docker image has been built successfully
+* project tests are located in `tests/` and engine code is located in `src/`
+
+**WHEN**
+* pytest runs in the container
+
+**THEN**
+* pytest discovers the tests in `tests/`
+* the discovered tests can import the code in `src/`
+
+##### SCENARIO 4: Docker test run exits successfully only when all tests pass
+
+**Scenario ID**: ENGINE-INFRA-002.1-S4
+
+**GIVEN**
+* the `kata-tests` Docker image has been built successfully
+* Docker is available on the developer machine
+
+**WHEN**
+* a developer runs `docker run --rm kata-tests`
+
+**THEN**
+* the tests run inside the container
+* the container exits with code 0 only when all tests pass
 
 ### ENGINE-BE-002.1: Parse and format grid text in the Grid Text Codec
 
