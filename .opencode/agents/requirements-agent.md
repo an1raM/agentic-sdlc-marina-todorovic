@@ -107,8 +107,12 @@ Implementation order is INFRA first, then BE, then FE, then the original story e
 ## INFRA Story Requirements
 
 Every original story gets INFRA sub-stories for: deployment, data store, event handling and monitoring, adapted to this architecture:
-
-- **Deployment**: the Python 3.12 environment, Flask installed, and how the CLI and the Flask backend are started (Chapter 7).
+- **Deployment**: Docker only, run locally. No AWS, Lambda, DynamoDB, SAM or CloudFormation.
+  - The image builds from the `Dockerfile` with `docker build -t kata-tests .`
+  - Dependencies are installed from `requirements.txt` during the build.
+  - pytest discovers the tests in `tests/` and imports the code from `src/`.
+  - Tests run inside the container with `docker run --rm kata-tests`.
+  - Docker is the course's build and test environment (Module 4), so reference `Dockerfile` and `.github/workflows/ci.yml` for these scenarios. It does not change how the player runs the application (Chapter 7).
 - **Data store**: the `grids/` folder of plain text files. There is no database.
 - **Event handling**: the architecture has no events or queues. Write one line saying not applicable and do not invent any.
 - **Monitoring and observability**: only what the architecture defines (error messages shown to the player, Chapter 8). Do not add logging, metrics or tooling the architecture does not describe.
