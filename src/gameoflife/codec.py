@@ -4,8 +4,19 @@ LIVING = "*"
 DEAD = "."
 
 
+class InvalidGridError(ValueError):
+    """Raised when grid text violates the agreed plain-text format."""
+
+
 def parse(text):
-    cells = [[symbol == LIVING for symbol in line] for line in text.splitlines()]
+    lines = text.splitlines()
+    for line in lines:
+        for symbol in line:
+            if symbol not in (LIVING, DEAD):
+                raise InvalidGridError(
+                    f"Disallowed grid character {symbol!r}; use only '*' and '.'"
+                )
+    cells = [[symbol == LIVING for symbol in line] for line in lines]
     return Grid(cells)
 
 
