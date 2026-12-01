@@ -21,7 +21,7 @@ This directory contains user stories derived from the Game of Life Simulator arc
 | ID | Title | Domain | Priority | Status | File | Core reason |
 |---|---|---|---|---|---|---|
 | `ENGINE-STORY-001` | Compute next generation with Conway's rules on a fixed-size grid | ENGINE | Core (Pareto 20%) | Written | [`engine.md`](engine.md) | Foundational simulation value: all advance/display flows depend on correct rule computation; exercises Rules Engine and Grid Model across interfaces (F-2, F-5, Q-1, Q-2, Q-5). |
-| `ENGINE-STORY-002` | Parse, validate, and format grid text in the agreed plain-text format | ENGINE | Core (Pareto 20%) | Written | [`engine.md`](engine.md) | Foundational data contract: all load/save/display/error flows depend on one codec for parsing, formatting, and validation (F-1, F-4, F-6, Q-3, Q-4, Q-6). |
+| `ENGINE-STORY-002` | Parse, validate, and format grid text in the agreed plain-text format | ENGINE | Core (Pareto 20%) | Backend implemented (ENGINE-BE-002.1 S1-S4); interfaces pending | [`engine.md`](engine.md) | Foundational data contract: all load/save/display/error flows depend on one codec for parsing, formatting, and validation (F-1, F-4, F-6, Q-3, Q-4, Q-6). |
 | `CLI-STORY-001` | Load and display a starting grid in the CLI | CLI | Supporting | Not written yet | - | - |
 | `CLI-STORY-002` | Advance to the next generation in the CLI | CLI | Supporting | Not written yet | - | - |
 | `CLI-STORY-003` | Save the current generation from the CLI | CLI | Supporting | Not written yet | - | - |
