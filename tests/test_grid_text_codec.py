@@ -57,3 +57,15 @@ def test_engine_be_002_1_s3_given_bad_character_when_parsed_then_invalid_error()
 
     # THEN
     assert "X" in str(raised.value)
+
+
+def test_engine_be_002_1_s4_given_unequal_rows_when_parsed_then_invalid_error():
+    # GIVEN
+    text = ".*.\n..\n***"
+
+    # WHEN
+    with pytest.raises(InvalidGridError) as raised:
+        parse(text)
+
+    # THEN
+    assert "length" in str(raised.value)

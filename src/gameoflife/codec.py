@@ -8,14 +8,21 @@ class InvalidGridError(ValueError):
     """Raised when grid text violates the agreed plain-text format."""
 
 
-def parse(text):
-    lines = text.splitlines()
+def _validate(lines):
     for line in lines:
         for symbol in line:
             if symbol not in (LIVING, DEAD):
                 raise InvalidGridError(
                     f"Disallowed grid character {symbol!r}; use only '*' and '.'"
                 )
+    row_lengths = {len(line) for line in lines}
+    if len(row_lengths) > 1:
+        raise InvalidGridError("All grid rows must have the same length")
+
+
+def parse(text):
+    lines = text.splitlines()
+    _validate(lines)
     cells = [[symbol == LIVING for symbol in line] for line in lines]
     return Grid(cells)
 
