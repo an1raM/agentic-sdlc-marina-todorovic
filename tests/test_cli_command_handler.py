@@ -91,7 +91,7 @@ def test_cli_be_003_1_s1_given_current_grid_when_save_then_written_to_grids(
     }
 
 
-def test_cli_be_003_1_s2_given_existing_file_when_save_then_overwritten_without_asking(
+def test_cli_be_003_1_s2_given_existing_file_when_save_then_overwritten_silently(
     tmp_path, living_cells
 ):
     # GIVEN

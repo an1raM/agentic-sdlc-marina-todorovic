@@ -81,7 +81,7 @@ def test_cli_story_004_s1_given_path_separator_when_load_then_error_and_continue
     assert secret_text not in rendered
 
 
-def test_cli_story_003_s1_given_current_grid_when_save_then_named_file_and_confirmation(
+def test_cli_story_003_s1_given_current_grid_when_save_then_file_and_confirmation(
     tmp_path,
 ):
     # GIVEN
