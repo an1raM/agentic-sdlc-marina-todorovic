@@ -232,3 +232,25 @@ def test_web_be_002_1_s1_given_valid_grid_when_next_then_formatted_no_file_io(
     assert 'role="alert"' not in body
     assert not (tmp_path / "no-such-grids-dir").exists()
     assert list(tmp_path.iterdir()) == []
+
+
+def test_web_fe_002_1_s1_given_next_generation_when_rendered_then_grid_field_no_js(
+    tmp_path,
+):
+    # GIVEN
+    grid_text = ".....\n..*..\n..*..\n..*..\n....."
+    app = create_app(tmp_path)
+    client = app.test_client()
+
+    # WHEN
+    response = client.post("/next", data={"grid": grid_text})
+
+    # THEN
+    body = response.get_data(as_text=True)
+    next_text = ".....\n.....\n.***.\n.....\n....."
+    assert response.status_code == 200
+    assert f'<pre id="grid">{next_text}</pre>' in body
+    assert 'name="grid"' in body
+    assert f">{next_text}</textarea>" in body
+    assert "<script" not in body
+    assert "javascript:" not in body
