@@ -82,9 +82,9 @@ AS A player I WANT the simulator to compute the next generation of my grid using
 
 ### ENGINE-INFRA-001.1: Provide a Python runtime for engine execution
 
-**Architecture references**: `docs/architecture/02-constraints.md` T-1; `docs/architecture/07-deployment-view.md` §7.1, §7.2; `docs/architecture/08-cross-cutting-concepts.md` §8.2; `docs/architecture/09-architecture-decisions.md` ADR-001; `Dockerfile`; `.github/workflows/ci.yml`
+**Architecture references**: `docs/architecture/02-constraints.md` T-1; `docs/architecture/07-deployment-view.md` §7.1, §7.2; `docs/architecture/08-cross-cutting-concepts.md` §8.2; `docs/architecture/09-architecture-decisions.md` ADR-001, ADR-007; `Dockerfile`; `.github/workflows/ci.yml`
 
-The engine runs as part of the simulator host Python runtime. Docker is the build and test environment and does not change how the player runs the application. The data store is the `grids/` folder of plain text files, accessed by the interfaces and not by the engine. No separate engine service, database, or event infrastructure is introduced.
+The engine runs as part of the simulator host Python runtime. Docker is the packaging and run environment for the Web UI, CLI and tests and does not change how the application is designed. The data store is the `grids/` folder of plain text files, accessed by the interfaces and not by the engine. No separate engine service, database, or event infrastructure is introduced.
 
 #### Scenarios
 
@@ -132,7 +132,7 @@ The engine runs as part of the simulator host Python runtime. Docker is the buil
 
 **THEN**
 * the Docker image builds successfully
-* the image provides Python 3.12 for running the engine code in the build and test environment
+* the image provides Python 3.12 for running the engine code in the container
 
 ##### SCENARIO 4: Dependencies are installed during the build
 
@@ -314,9 +314,9 @@ AS A player I WANT grid files to be read and saved in a clear plain-text format 
 
 ### ENGINE-INFRA-002.1: Provide plain-text grid file storage for interfaces
 
-**Architecture references**: `docs/architecture/02-constraints.md` T-1, T-4; `docs/architecture/07-deployment-view.md` §7.1, §7.2; `docs/architecture/08-cross-cutting-concepts.md` §8.2, §8.4; `docs/architecture/09-architecture-decisions.md` ADR-001, ADR-002; `Dockerfile`; `.github/workflows/ci.yml`
+**Architecture references**: `docs/architecture/02-constraints.md` T-1, T-4; `docs/architecture/07-deployment-view.md` §7.1, §7.2; `docs/architecture/08-cross-cutting-concepts.md` §8.2, §8.4; `docs/architecture/09-architecture-decisions.md` ADR-001, ADR-002, ADR-007; `Dockerfile`; `.github/workflows/ci.yml`
 
-The data store is the `grids/` folder of plain text files. The engine parses and formats grid text but has no file I/O; interfaces read and write grid files. Docker is the build and test environment and does not change how the player runs the application.
+The data store is the `grids/` folder of plain text files. The engine parses and formats grid text but has no file I/O; interfaces read and write grid files. Docker is the packaging and run environment for the Web UI, CLI and tests and does not change how the application is designed.
 
 #### Scenarios
 
@@ -331,8 +331,9 @@ The data store is the `grids/` folder of plain text files. The engine parses and
 * a player loads or saves a grid through an interface
 
 **THEN**
-* the `grids/` folder on the host file system is available for plain text grid files
+* the `grids/` folder inside the container at `/app/grids` is available for plain text grid files and contains the sample grids
 * interfaces access the grid files; the engine does not read or write files
+* grids saved by the Web UI or CLI persist only if `/app/grids` is mounted, for example `docker run -p 8000:8000 -v "$(pwd)/grids:/app/grids" kata-tests`
 
 ##### SCENARIO 2: No database, no events, limited monitoring
 
@@ -373,7 +374,7 @@ The data store is the `grids/` folder of plain text files. The engine parses and
 * Docker is available on the developer machine
 
 **WHEN**
-* a developer runs `docker run --rm kata-tests`
+* a developer runs `docker run --rm kata-tests pytest tests/`
 
 **THEN**
 * the tests run inside the container
