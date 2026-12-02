@@ -10,6 +10,7 @@ from pathlib import Path
 
 from flask import Flask, render_template, request
 
+from gameoflife.codec import format_grid
 from gameoflife.grid_file_io import GridFileIO, InvalidFileNameError
 
 DEFAULT_GRIDS_DIR = Path(os.environ.get("GRIDS_DIR", "grids"))
@@ -38,7 +39,8 @@ def render_page(grid, error=None):
 def create_app(grids_dir):
     """Create the Flask application serving grids from ``grids_dir``."""
     app = Flask(__name__)
-    app.grid_file_io = GridFileIO(grids_dir)
+    grid_file_io = GridFileIO(grids_dir)
+    app.grid_file_io = grid_file_io
 
     @app.get("/")
     def index():
@@ -51,7 +53,8 @@ def create_app(grids_dir):
             validate_file_name(name)
         except InvalidFileNameError as error:
             return render_page(grid="", error=str(error))
-        return render_page(grid="")
+        grid = grid_file_io.read_grid(name)
+        return render_page(grid=format_grid(grid))
 
     return app
 

@@ -99,6 +99,7 @@ def test_web_be_005_1_s1_given_invalid_and_valid_names_when_load_then_rule_appli
     (tmp_path / "a.b.txt").write_text(valid_grid)
     (tmp_path / "grid").write_text(valid_grid)
     (tmp_path / "grid 1.txt").write_text(valid_grid)
+    (tmp_path / "grid-1.txt").write_text(valid_grid)
 
     # WHEN / THEN each invalid name is rejected before any file access
     for name in ("grid 1.txt", "a.b.txt", "grid"):
@@ -133,3 +134,21 @@ def test_web_fe_005_1_s1_given_invalid_name_when_rendered_then_error_no_js(
     assert "Invalid grid file name" in body
     assert "<script" not in body
     assert "javascript:" not in body
+
+
+def test_web_story_001_s1_given_blinker_file_when_load_then_grid_shown(tmp_path):
+    # GIVEN
+    text = ".....\n..*..\n..*..\n..*..\n....."
+    (tmp_path / "blinker.txt").write_text(text)
+    app = create_app(tmp_path)
+    client = app.test_client()
+
+    # WHEN
+    response = client.post("/load", data={"name": "blinker.txt"})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert text in body
+    assert (tmp_path / "blinker.txt").read_text() == text
+    assert "Set-Cookie" not in response.headers
