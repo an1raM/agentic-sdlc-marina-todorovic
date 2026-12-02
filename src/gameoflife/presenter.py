@@ -15,6 +15,10 @@ class TerminalPresenter:
         self._output.write(f"Error: {message}\n")
         self._output.flush()
 
+    def show_saved(self, name):
+        self._output.write(f"Saved {name}\n")
+        self._output.flush()
+
     def prompt(self):
         self._output.write("> ")
         self._output.flush()
