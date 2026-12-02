@@ -56,6 +56,10 @@ Source: [`sequence-webui-next.puml`](diagrams/sequence-webui-next.puml).
 5. The page replaces its current grid text with the returned text and displays the
    generation.
 
+> Note (ADR-008): The concrete Web UI HTTP interface is `POST /next` with form field
+> `grid`; the returned next-generation grid text is rendered inside the page in a form
+> field. The behaviour described here is unchanged.
+
 The same path handles grids up to the 100x100 target from Chapter 1; the engine
 performs only the in-memory computation.
 
