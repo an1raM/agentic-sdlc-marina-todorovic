@@ -152,3 +152,22 @@ def test_web_story_001_s1_given_blinker_file_when_load_then_grid_shown(tmp_path)
     assert text in body
     assert (tmp_path / "blinker.txt").read_text() == text
     assert "Set-Cookie" not in response.headers
+
+
+def test_web_be_001_1_s1_given_valid_blinker_when_load_then_grid_rendered(tmp_path):
+    # GIVEN
+    text = ".....\n..*..\n..*..\n..*..\n....."
+    (tmp_path / "blinker.txt").write_text(text)
+    app = create_app(tmp_path)
+    client = app.test_client()
+
+    # WHEN
+    response = client.post("/load", data={"name": "blinker.txt"})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert text in body
+    assert "Invalid grid file name" not in body
+    assert 'role="alert"' not in body
+    assert "Set-Cookie" not in response.headers
