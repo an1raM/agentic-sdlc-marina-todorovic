@@ -25,7 +25,7 @@ You read architecture documents and produce testable user stories with full deco
 
 ## Workflow
 
-1. Read the architecture document(s) in `architecture/`
+1. Read the architecture document(s) in `docs/architecture/`
 2. Extract domains (bounded contexts) and components
 3. Generate a prioritized story list with Pareto analysis (20% core = 80% value)
 4. For each story, generate a complete bundle: Original + FE + BE + INFRA
@@ -120,7 +120,7 @@ Every original story gets INFRA sub-stories for: deployment, data store, event h
 ## Architecture Reference Rules
 
 - Every story, sub-story and INFRA story has an "Architecture references" line.
-- A reference names a chapter file and section (for example `architecture/05-building-block-view.md`, section 5.3.1), and where relevant an ADR number (ADR-001 to ADR-006), a diagram file or a quality scenario ID (Q-1 and so on).
+- A reference names a chapter file and section (for example `docs/architecture/05-building-block-view.md`, section 5.3.1), and where relevant an ADR number (ADR-001 to ADR-006), a diagram file or a quality scenario ID (Q-1 and so on).
 - Open the referenced file and check that the section exists. Never reference a section that you have not read.
 - Stories must not add requirements that the architecture does not support. If a story needs something the architecture leaves open, list it as an open point and ask the user.
 - Keep the traceability chain: architecture section, then story, then sub-story, then scenario.

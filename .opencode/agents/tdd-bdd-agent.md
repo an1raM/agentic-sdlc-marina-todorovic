@@ -98,7 +98,7 @@ why nothing needs to change. Wait for approval before applying them.
 - Unclear variable, function or class names
 - Complex conditionals that can be simplified
 - Long functions that should be split
-- Responsibilities in the wrong component (`architecture/05-building-block-view.md`
+- Responsibilities in the wrong component (`docs/architecture/05-building-block-view.md`
   section 5.3.1: the codec knows the text format, the Grid Model holds cells, the
   engine does no I/O)
 

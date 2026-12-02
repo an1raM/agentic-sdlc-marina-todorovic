@@ -36,7 +36,7 @@ the last column point to the chapter where the term is introduced or used most.
 | Page Renderer | Flask backend component that serves the Web UI page containing a grid or a clear error message. | 5 |
 | Plain text format | Headerless grid representation: one line per row, `*` for living, `.` for dead, all rows the same length, size taken from the content. | 1, 9 (ADR-002) |
 | Player | The human actor who loads a grid, watches generations and saves results through the CLI or Web UI. | 3 |
-| PlantUML | The tool used to write the diagram sources in `architecture/diagrams/`; it uses the bundled C4 library. | 3, 5, 7 |
+| PlantUML | The tool used to write the diagram sources in `docs/architecture/diagrams/`; it uses the bundled C4 library. | 3, 5, 7 |
 | pre-commit | Repository tooling that runs formatting, linting, security and secret checks, and generates SVGs from staged `.puml` files. | 2 |
 | Quality scenario | An observable statement of a quality requirement, with stimulus, environment, response and measure or target. | 10 |
 | Rules Engine | Game Engine component that computes the next generation under Conway's rules with fixed-size boundaries. | 5 |

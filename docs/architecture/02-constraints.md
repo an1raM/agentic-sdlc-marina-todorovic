@@ -29,7 +29,7 @@ Chapters 7 and 9.
 | --- | --- | --- | --- |
 | O-1 | The work happens in the Agentic SDLC course repository, in the Software Architecture module. | Documentation is the deliverable of this phase; implementation follows later modules. | `README.md` |
 | O-2 | Architecture is documented with arc42, one chapter at a time, each reviewed and approved before the next. | Only the current chapter is produced in a step; no later chapter is pre-empted. | Architecture agent workflow |
-| O-3 | The existing `architecture/diagrams/c4-context.puml` and `architecture/09-architecture-decisions.md` (ADR-001) must be reused. | These files are referenced and extended, not replaced or rewritten. ADR-001 stays as the first decision; new ADRs are appended as ADR-002 onward. | Brief; architecture agent workflow |
+| O-3 | The existing `docs/architecture/diagrams/c4-context.puml` and `docs/architecture/09-architecture-decisions.md` (ADR-001) must be reused. | These files are referenced and extended, not replaced or rewritten. ADR-001 stays as the first decision; new ADRs are appended as ADR-002 onward. | Brief; architecture agent workflow |
 | O-4 | Decisions 1–3 from Chapter 1 are to be recorded as ADR-002, ADR-003 and ADR-004 in Chapter 9. | Chapter 9 must preserve that numbering and append after ADR-001. | User decision after Chapter 1 |
 | O-5 | The Chapter 5 container diagram must show the Flask backend between the Web UI and the Game Engine. | The Web UI, Flask backend and engine appear as separate containers. | User decision after Chapter 1 |
 | O-6 | Commits follow the format `#<issue> <type>(<scope>): <description>` and are checked by a commit-msg hook. | Work is committed in small, issue-linked steps with an allowed type from `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`, `perf`, `style`. | `scripts/hooks/check-commit-msg.sh` |
@@ -37,14 +37,14 @@ Chapters 7 and 9.
 ## 2.3 Conventions
 
 - **Documentation structure:** the twelve arc42 chapters live in separate files under
-  `architecture/`, using the numbering and file names defined by the architecture
+  `docs/architecture/`, using the numbering and file names defined by the architecture
   agent workflow (for example `01-introduction-and-goals.md`,
   `09-architecture-decisions.md`).
 - **Diagrams:** all architecture diagrams use the C4 model in PlantUML, with the
   C4 library bundled in PlantUML (`!include <C4/C4_Context>`, `<C4/C4_Container>`,
   `<C4/C4_Component>`) so no internet access is required. Every diagram has a title
   and every element has a description. Diagram sources live in
-  `architecture/diagrams/`; the pre-commit hook generates and stages an `.svg`
+  `docs/architecture/diagrams/`; the pre-commit hook generates and stages an `.svg`
   alongside each staged `.puml`.
 - **Architecture decisions:** ADRs are numbered consecutively from ADR-001 and use the
   Status / Context / Decision / Rationale / Consequences structure.

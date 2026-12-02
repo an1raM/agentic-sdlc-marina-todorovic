@@ -1,14 +1,14 @@
 # User Stories
 
-This directory contains user stories derived from the Game of Life Simulator architecture in `architecture/` (chapters 01-12, ADR-001-ADR-006, C4 and sequence diagrams). Stories follow Domain-Driven Design bounded contexts and are prioritized with Pareto analysis.
+This directory contains user stories derived from the Game of Life Simulator architecture in `docs/architecture/` (chapters 01-12, ADR-001-ADR-006, C4 and sequence diagrams). Stories follow Domain-Driven Design bounded contexts and are prioritized with Pareto analysis.
 
 ## Domains
 
 | Domain | Bounded context | Architecture references |
 |---|---|---|
-| `ENGINE` | Shared Game Engine core library: Grid Model, Grid Text Codec, Rules Engine; I/O-free parsing/formatting and next-generation computation. | `architecture/04-solution-strategy.md` §4.1-4.3; `architecture/05-building-block-view.md` §5.1, §5.3.1; ADR-001, ADR-002, ADR-003 |
-| `CLI` | Command-line interface: Command Handler, Grid File I/O, Terminal Presenter; direct engine calls and terminal/file I/O. | `architecture/05-building-block-view.md` §5.2, §5.3.2; `architecture/06-runtime-view.md` §6.1, §6.3.1, §6.4; ADR-001 |
-| `WEB` | Web interface: Web UI page and Flask backend (HTTP Request Handler, Engine Adapter, Grid File I/O, Page Renderer); browser holds current grid text, Flask reads/writes `grids/` only on load/save. | `architecture/05-building-block-view.md` §5.2, §5.3.3, §5.3.4; `architecture/06-runtime-view.md` §6.2, §6.3.2, §6.4; `architecture/07-deployment-view.md`; ADR-004, ADR-005, ADR-006 |
+| `ENGINE` | Shared Game Engine core library: Grid Model, Grid Text Codec, Rules Engine; I/O-free parsing/formatting and next-generation computation. | `docs/architecture/04-solution-strategy.md` §4.1-4.3; `docs/architecture/05-building-block-view.md` §5.1, §5.3.1; ADR-001, ADR-002, ADR-003 |
+| `CLI` | Command-line interface: Command Handler, Grid File I/O, Terminal Presenter; direct engine calls and terminal/file I/O. | `docs/architecture/05-building-block-view.md` §5.2, §5.3.2; `docs/architecture/06-runtime-view.md` §6.1, §6.3.1, §6.4; ADR-001 |
+| `WEB` | Web interface: Web UI page and Flask backend (HTTP Request Handler, Engine Adapter, Grid File I/O, Page Renderer); browser holds current grid text, Flask reads/writes `grids/` only on load/save. | `docs/architecture/05-building-block-view.md` §5.2, §5.3.3, §5.3.4; `docs/architecture/06-runtime-view.md` §6.2, §6.3.2, §6.4; `docs/architecture/07-deployment-view.md`; ADR-004, ADR-005, ADR-006 |
 
 ## Pareto Analysis
 
@@ -42,7 +42,7 @@ Core functionality coverage: ~80% of the 80% target
 
 These are architecture-open points; stories must not invent behavior for them:
 
-- Q-2 performance verification has no specified reference hardware or measurement method (`architecture/10-quality-requirements.md` §10.3).
-- "Clear error message" wording is not specified (`architecture/10-quality-requirements.md` §10.3).
-- ADR-002 format edge cases such as empty grid files are not fully specified (`architecture/11-risks-and-technical-debts.md` R-4).
-- Deployment specifics such as OS, ports, browser support, and packaging are not specified (`architecture/07-deployment-view.md` §7.3).
+- Q-2 performance verification has no specified reference hardware or measurement method (`docs/architecture/10-quality-requirements.md` §10.3).
+- "Clear error message" wording is not specified (`docs/architecture/10-quality-requirements.md` §10.3).
+- ADR-002 format edge cases such as empty grid files are not fully specified (`docs/architecture/11-risks-and-technical-debts.md` R-4).
+- Deployment specifics such as OS, ports, browser support, and packaging are not specified (`docs/architecture/07-deployment-view.md` §7.3).
