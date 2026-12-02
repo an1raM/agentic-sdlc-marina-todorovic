@@ -524,3 +524,22 @@ def test_web_be_004_1_s3_given_invalid_grid_when_next_then_error_page(tmp_path):
     assert "Disallowed grid character" in body
     assert list(tmp_path.iterdir()) == []
     assert "Set-Cookie" not in response.headers
+
+
+def test_web_fe_004_1_s3_given_invalid_grid_when_next_rendered_then_error_no_js(
+    tmp_path,
+):
+    # GIVEN
+    app = create_app(tmp_path)
+    client = app.test_client()
+
+    # WHEN
+    response = client.post("/next", data={"grid": ".*.\n.X*\n***"})
+
+    # THEN
+    body = response.get_data(as_text=True)
+    assert response.status_code == 200
+    assert 'role="alert"' in body
+    assert 'role="status"' not in body
+    assert "<script" not in body
+    assert "javascript:" not in body
