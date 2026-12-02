@@ -64,3 +64,16 @@ def test_engine_be_002_1_s4_given_unequal_rows_when_parsed_then_invalid_error():
 
     # THEN
     assert "length" in str(raised.value)
+
+
+@pytest.mark.parametrize("text", ["", "\n", "\n\n"])
+def test_engine_be_002_1_r4_given_empty_text_when_parsed_then_invalid_error(text):
+    # GIVEN
+    # Empty text or only newlines contains no cells.
+
+    # WHEN
+    with pytest.raises(InvalidGridError) as raised:
+        parse(text)
+
+    # THEN
+    assert "Grid must contain at least one cell" in str(raised.value)
