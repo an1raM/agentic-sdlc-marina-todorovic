@@ -66,7 +66,7 @@ CMD ["pytest", "tests/", "-v", "--tb=short"]
   1. uses: actions/checkout@v7
   2. docker build -t kata-tests .
   3. docker image inspect kata-tests > /dev/null
-  4. docker run --rm kata-tests
+  4. docker run --rm kata-tests pytest tests/ -v --tb=short
 
 ## Path Filtering Rules
 

@@ -4,7 +4,7 @@ from gameoflife.codec import format_grid, parse
 
 
 class InvalidFileNameError(ValueError):
-    """Raised when a grid file name contains a path separator."""
+    """Raised when a grid file name is not allowed."""
 
 
 class GridFileIO:
@@ -14,8 +14,10 @@ class GridFileIO:
         self._directory = Path(directory)
 
     def read_grid(self, name):
-        text = self._resolve(name).read_text(encoding="utf-8")
-        return parse(text)
+        return parse(self.read_text(name))
+
+    def read_text(self, name):
+        return self._resolve(name).read_text(encoding="utf-8")
 
     def write_grid(self, name, grid):
         self._resolve(name).write_text(format_grid(grid), encoding="utf-8")

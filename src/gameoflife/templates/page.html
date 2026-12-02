@@ -1,0 +1,37 @@
+{% macro grid_field(id, value) %}<textarea id="{{ id }}" name="grid" rows="20" cols="40">{{ value }}</textarea>{% endmacro -%}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Game of Life</title>
+  </head>
+  <body>
+    <h1>Game of Life</h1>
+    {% if error %}
+    <p class="error" role="alert">{{ error }}</p>
+    {% endif %}
+    {% if message %}
+    <p class="confirmation" role="status">{{ message }}</p>
+    {% endif %}
+    <section class="grid" aria-label="Current grid">
+      <pre id="grid">{{ grid }}</pre>
+    </section>
+    <form action="/load" method="post">
+      <label for="load-name">File name</label>
+      <input id="load-name" type="text" name="name">
+      <button type="submit">Load</button>
+    </form>
+    <form action="/next" method="post">
+      <label for="next-grid">Current grid</label>
+      {{ grid_field("next-grid", grid) }}
+      <button type="submit">Next</button>
+    </form>
+    <form action="/save" method="post">
+      <label for="save-name">File name</label>
+      <input id="save-name" type="text" name="name">
+      <label for="save-grid">Current grid</label>
+      {{ grid_field("save-grid", grid) }}
+      <button type="submit">Save</button>
+    </form>
+  </body>
+</html>

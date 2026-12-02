@@ -11,4 +11,4 @@ COPY grids/ grids/
 
 ENV PYTHONPATH=/app/src
 
-CMD ["pytest", "tests/", "-v", "--tb=short"]
+CMD ["python", "-m", "gameoflife.web"]
