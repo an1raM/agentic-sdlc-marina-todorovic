@@ -164,3 +164,19 @@ def test_engine_story_001_s3_given_dead_and_live_cells_when_next_then_deaths():
     assert not next_grid.is_alive(2, 2)
     assert not next_grid.is_alive(5, 5)
     assert not next_grid.is_alive(6, 1)
+
+
+def test_engine_story_001_s4_given_edge_blinker_when_next_then_no_wrap():
+    # GIVEN
+    cells = [[False] * 5 for _ in range(5)]
+    for row in (1, 2, 3):
+        cells[row][0] = True
+    grid = Grid(cells)
+
+    # WHEN
+    next_grid = next_generation(grid)
+
+    # THEN
+    assert living_cells(next_grid) == {(2, 0), (2, 1)}
+    assert not next_grid.is_alive(2, 4)
+    assert (next_grid.rows, next_grid.columns) == (5, 5)
