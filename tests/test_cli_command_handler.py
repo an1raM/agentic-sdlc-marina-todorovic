@@ -89,3 +89,30 @@ def test_cli_be_003_1_s1_given_current_grid_when_save_then_written_to_grids(
         (2, 1),
         (2, 2),
     }
+
+
+def test_cli_be_003_1_s2_given_existing_file_when_save_then_overwritten_without_asking(
+    tmp_path, living_cells
+):
+    # GIVEN
+    text = ".*.\n..*\n***"
+    target = tmp_path / "saved.txt"
+    target.write_text("previous contents\n")
+    handler = CommandHandler(GridFileIO(tmp_path), TerminalPresenter(StringIO()))
+    handler.current_grid = parse(text)
+
+    # WHEN
+    result = handler.handle("save saved.txt")
+
+    # THEN
+    assert result is True
+    assert target.read_text() == text
+    assert handler.current_grid.rows == 3
+    assert handler.current_grid.columns == 3
+    assert living_cells(handler.current_grid) == {
+        (0, 1),
+        (1, 2),
+        (2, 0),
+        (2, 1),
+        (2, 2),
+    }
