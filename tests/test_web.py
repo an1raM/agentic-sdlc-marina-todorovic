@@ -450,3 +450,20 @@ def test_web_story_004_s2_given_missing_file_when_load_then_clear_error(tmp_path
     assert 'role="alert"' in body
     assert '<pre id="grid"></pre>' in body
     assert "Set-Cookie" not in response.headers
+
+
+def test_web_be_004_1_s2_given_missing_file_when_load_then_failed_error(tmp_path):
+    # GIVEN
+    app = create_app(tmp_path)
+    client = app.test_client()
+
+    # WHEN
+    response = client.post("/load", data={"name": "missing.txt"})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert 'role="alert"' in body
+    assert "Cannot read grid file" in body
+    assert '<pre id="grid"></pre>' in body
+    assert "Set-Cookie" not in response.headers
