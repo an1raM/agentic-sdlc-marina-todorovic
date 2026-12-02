@@ -10,9 +10,8 @@ from pathlib import Path
 
 from flask import Flask, render_template, request
 
-from gameoflife.codec import format_grid, parse
+from gameoflife.engine_adapter import next_generation_text, validate_grid_text
 from gameoflife.grid_file_io import GridFileIO, InvalidFileNameError
-from gameoflife.rules import next_generation
 
 DEFAULT_GRIDS_DIR = Path(os.environ.get("GRIDS_DIR", "grids"))
 
@@ -53,14 +52,13 @@ def create_app(grids_dir):
             validate_file_name(name)
         except InvalidFileNameError as error:
             return render_page(grid="", error=str(error))
-        grid = grid_file_io.read_grid(name)
-        return render_page(grid=format_grid(grid))
+        grid_text = grid_file_io.read_text(name)
+        return render_page(grid=validate_grid_text(grid_text))
 
     @app.post("/next")
     def next_gen():
         grid_text = request.form.get("grid", "")
-        next_text = format_grid(next_generation(parse(grid_text)))
-        return render_page(grid=next_text)
+        return render_page(grid=next_generation_text(grid_text))
 
     return app
 
