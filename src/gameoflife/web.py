@@ -60,6 +60,16 @@ def create_app(grids_dir):
         grid_text = request.form.get("grid", "")
         return render_page(grid=next_generation_text(grid_text))
 
+    @app.post("/save")
+    def save():
+        name = request.form.get("name", "")
+        grid_text = request.form.get("grid", "")
+        try:
+            validate_file_name(name)
+        except InvalidFileNameError as error:
+            return render_page(grid=grid_text, error=str(error))
+        return render_page(grid=grid_text)
+
     return app
 
 

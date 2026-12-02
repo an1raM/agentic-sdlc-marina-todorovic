@@ -254,3 +254,23 @@ def test_web_fe_002_1_s1_given_next_generation_when_rendered_then_grid_field_no_
     assert f">{next_text}</textarea>" in body
     assert "<script" not in body
     assert "javascript:" not in body
+
+
+def test_web_story_005_s2_given_invalid_name_when_save_then_rejected_no_write(
+    tmp_path,
+):
+    # GIVEN
+    app = create_app(tmp_path)
+    client = app.test_client()
+    grid_text = ".*.\n..*\n***"
+
+    # WHEN
+    response = client.post("/save", data={"name": "../secret.txt", "grid": grid_text})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert 'role="alert"' in body
+    assert "Invalid grid file name" in body
+    assert list(tmp_path.iterdir()) == []
+    assert not (tmp_path.parent / "secret.txt").exists()
