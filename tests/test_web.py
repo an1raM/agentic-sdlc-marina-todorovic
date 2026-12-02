@@ -212,3 +212,23 @@ def test_web_story_002_s1_given_blinker_grid_when_next_then_next_generation_show
     assert ".....\n.....\n.***.\n.....\n....." in body
     assert list(tmp_path.iterdir()) == []
     assert "Set-Cookie" not in response.headers
+
+
+def test_web_be_002_1_s1_given_valid_grid_when_next_then_formatted_no_file_io(
+    tmp_path,
+):
+    # GIVEN
+    grid_text = ".....\n..*..\n..*..\n..*..\n....."
+    app = create_app(tmp_path / "no-such-grids-dir")
+    client = app.test_client()
+
+    # WHEN
+    response = client.post("/next", data={"grid": grid_text})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert ".....\n.....\n.***.\n.....\n....." in body
+    assert 'role="alert"' not in body
+    assert not (tmp_path / "no-such-grids-dir").exists()
+    assert list(tmp_path.iterdir()) == []
