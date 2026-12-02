@@ -1,7 +1,7 @@
 # 9. Architecture Decisions
 
 This chapter records the significant architecture decisions. ADR-001 is the existing
-decision from the repository; ADR-002 to ADR-008 capture the choices made after
+decision from the repository; ADR-002 to ADR-009 capture the choices made after
 Chapter 1.
 
 ## ADR-001: Use Python with a Shared Core Library and Plain Text Grid Files
@@ -286,3 +286,46 @@ the server stateless and consistent with ADR-005 and ADR-006.
 - ADR-008 refines ADR-005: where ADR-005 and Chapter 6.2 say Flask returns grid text,
   the grid text is returned inside the rendered page (in a form field). The behaviour
   is unchanged.
+
+## ADR-009: CLI Interface
+
+**Status:** Accepted
+
+**Context:**
+Chapter 5 and Chapter 6 describe the CLI components and runtime scenarios, but the
+interactive session behaviour, command set, file-name handling, terminal rendering and
+error-handling rules are not recorded as an architecture decision.
+
+**Decision:**
+- The CLI is one interactive session, started with `python -m gameoflife.cli`, with a
+  prompt. Commands: `load <name>`, `next`, `save <name>`, `quit`.
+- The CLI keeps the current grid for the session. `next` and `save` with no grid loaded
+  give a clear error.
+- File selection: `<name>` is a bare file name resolved inside `grids/`. A name
+  containing `/` or `\` is rejected with a clear error. The ADR-006 name rule stays Web
+  UI only.
+- Terminal rendering: the Terminal Presenter prints the grid as headerless rows of `*`
+  and `.`, one line per row, identical to the grid text. No borders, dimensions or
+  generation labels.
+- Any failure (invalid grid text, missing or unreadable file, unknown or incomplete
+  command, rejected name) shows a clear error message and the session continues. Exact
+  wording is not specified.
+
+**Rationale:**
+- A single interactive session with a kept current grid supports the load/next/save
+  workflow in one terminal run.
+- Resolving bare names inside `grids/` and rejecting `/` or `\` keeps CLI file selection
+  simple and bounded while leaving the ADR-006 Web UI name rule unchanged.
+- Headerless `*`/`.` output identical to the grid text keeps terminal rendering
+  consistent with the ADR-002 grid format.
+- Continuing after clear errors keeps the session usable after invalid input or file
+  problems.
+
+**Consequences:**
+- The CLI must maintain session state for the current grid and reject `next`/`save`
+  when no grid is loaded.
+- CLI file-name validation differs from the Web UI: it rejects `/` and `\` but does not
+  apply the ADR-006 character rule.
+- Terminal output contains no borders, dimensions or generation labels.
+- Error wording is implementation-defined, but failures must be clear and must not
+  terminate the session.

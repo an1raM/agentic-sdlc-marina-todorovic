@@ -16,6 +16,8 @@ generation is computed from the grid text supplied by the page, with no file acc
 
 Source: [`sequence-cli-load-and-next.puml`](diagrams/sequence-cli-load-and-next.puml).
 
+This scenario follows the interactive CLI session defined in ADR-009.
+
 1. The player requests a grid load from the CLI Command Handler.
 2. CLI Grid File I/O reads the plain text file from the File System.
 3. The Game Engine Text Codec parses the text into an in-memory grid, and the
