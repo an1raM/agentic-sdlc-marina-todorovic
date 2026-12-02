@@ -11,6 +11,10 @@ class TerminalPresenter:
         self._output.write(format_grid(grid) + "\n")
         self._output.flush()
 
+    def show_error(self, message):
+        self._output.write(f"Error: {message}\n")
+        self._output.flush()
+
     def prompt(self):
         self._output.write("> ")
         self._output.flush()

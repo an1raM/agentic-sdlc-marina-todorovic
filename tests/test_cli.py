@@ -1,6 +1,8 @@
 import sys
 from io import StringIO
 
+import pytest
+
 from gameoflife.cli import main, run_session
 
 
@@ -54,3 +56,26 @@ def test_cli_story_002_s1_given_loaded_blinker_when_next_then_next_grid_is_print
     assert next_grid in output.getvalue()
     assert [path.name for path in tmp_path.iterdir()] == ["blinker.txt"]
     assert (tmp_path / "blinker.txt").read_text() == blinker
+
+
+@pytest.mark.parametrize("name", ["../secret.txt", "..\\secret.txt"])
+def test_cli_story_004_s1_given_path_separator_when_load_then_error_and_continue(
+    tmp_path, name
+):
+    # GIVEN
+    secret_text = ".*.\n..*\n***"
+    (tmp_path / "secret.txt").write_text(secret_text)
+    grids = tmp_path / "grids"
+    grids.mkdir()
+    commands = StringIO(f"load {name}\nquit\n")
+    output = StringIO()
+
+    # WHEN
+    exit_code = run_session(commands, output, grids)
+
+    # THEN
+    rendered = output.getvalue()
+    assert exit_code == 0
+    assert "Error" in rendered
+    assert name in rendered
+    assert secret_text not in rendered

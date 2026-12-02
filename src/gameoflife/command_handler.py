@@ -1,3 +1,4 @@
+from gameoflife.grid_file_io import InvalidFileNameError
 from gameoflife.rules import next_generation
 
 
@@ -16,12 +17,19 @@ class CommandHandler:
         if parts == ["quit"]:
             return False
         if len(parts) == 2 and parts[0] == "load":
-            grid = self._grid_file_io.read_grid(parts[1])
-            self.current_grid = grid
-            self._presenter.show_grid(grid)
+            self._load(parts[1])
         if parts == ["next"]:
             self._next()
         return True
+
+    def _load(self, name):
+        try:
+            grid = self._grid_file_io.read_grid(name)
+        except InvalidFileNameError as error:
+            self._presenter.show_error(str(error))
+            return
+        self.current_grid = grid
+        self._presenter.show_grid(grid)
 
     def _next(self):
         if self.current_grid is None:
