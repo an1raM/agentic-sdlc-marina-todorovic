@@ -314,3 +314,24 @@ def test_web_be_003_1_s1_given_valid_save_when_processed_then_written_and_confir
     assert 'role="alert"' not in body
     assert 'role="status"' in body
     assert "Set-Cookie" not in response.headers
+
+
+def test_web_fe_003_1_s1_given_saved_save_when_rendered_then_confirmation_no_js(
+    tmp_path,
+):
+    # GIVEN
+    app = create_app(tmp_path)
+    client = app.test_client()
+    grid_text = ".*.\n..*\n***"
+
+    # WHEN
+    response = client.post("/save", data={"name": "saved.txt", "grid": grid_text})
+
+    # THEN
+    body = response.get_data(as_text=True)
+    assert response.status_code == 200
+    assert 'role="status"' in body
+    assert "Saved" in body
+    assert 'role="alert"' not in body
+    assert "<script" not in body
+    assert "javascript:" not in body
