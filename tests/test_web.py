@@ -1,0 +1,23 @@
+from gameoflife.web import create_app
+
+
+def test_web_story_001_s2_given_get_root_when_no_state_then_empty_grid_and_forms(
+    tmp_path,
+):
+    # GIVEN
+    app = create_app(tmp_path)
+    client = app.test_client()
+
+    # WHEN
+    response = client.get("/")
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert '<pre id="grid"></pre>' in body
+    assert 'name="grid"' in body
+    assert 'action="/load"' in body
+    assert 'action="/next"' in body
+    assert 'action="/save"' in body
+    assert body.count('method="post"') == 3
+    assert "Set-Cookie" not in response.headers

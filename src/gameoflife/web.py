@@ -7,17 +7,27 @@ codec and rules and the Grid File I/O for ``grids/``. No JavaScript.
 import os
 from pathlib import Path
 
-from flask import Flask
+from flask import Flask, render_template
 
 from gameoflife.grid_file_io import GridFileIO
 
 DEFAULT_GRIDS_DIR = Path(os.environ.get("GRIDS_DIR", "grids"))
 
 
+def render_page(grid, error=None):
+    """Render the single Web UI page with ``grid`` text and optional ``error``."""
+    return render_template("page.html", grid=grid, error=error)
+
+
 def create_app(grids_dir):
     """Create the Flask application serving grids from ``grids_dir``."""
     app = Flask(__name__)
     app.grid_file_io = GridFileIO(grids_dir)
+
+    @app.get("/")
+    def index():
+        return render_page(grid="")
+
     return app
 
 
