@@ -36,4 +36,4 @@ jobs:
         run: docker image inspect kata-tests > /dev/null
 
       - name: Run tests
-        run: docker run --rm kata-tests
+        run: docker run --rm kata-tests pytest tests/ -v --tb=short
