@@ -30,6 +30,9 @@ class CommandHandler:
         except InvalidFileNameError as error:
             self._render_invalid_name(error)
             return
+        except OSError as error:
+            self._presenter.show_error(f"Cannot read grid file {name!r}: {error}")
+            return
         self.current_grid = grid
         self._presenter.show_grid(grid)
 

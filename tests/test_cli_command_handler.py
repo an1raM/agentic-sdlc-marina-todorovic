@@ -137,3 +137,21 @@ def test_cli_story_004_s1_given_save_with_separator_when_save_then_rejected_no_w
     assert "../x" in output.getvalue()
     assert list(grids.iterdir()) == []
     assert not (tmp_path / "x").exists()
+
+
+def test_cli_be_004_1_s2_given_missing_file_when_load_then_failed_and_active(tmp_path):
+    # GIVEN
+    grids = tmp_path / "grids"
+    grids.mkdir()
+    output = StringIO()
+    handler = CommandHandler(GridFileIO(grids), TerminalPresenter(output))
+
+    # WHEN
+    result = handler.handle("load missing.txt")
+
+    # THEN
+    assert result is True
+    assert handler.current_grid is None
+    assert "Error" in output.getvalue()
+    assert "missing.txt" in output.getvalue()
+    assert handler.handle("quit") is False
