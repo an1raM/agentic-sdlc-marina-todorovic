@@ -1,3 +1,4 @@
+{% macro grid_field(id, value) %}<textarea id="{{ id }}" name="grid" rows="20" cols="40">{{ value }}</textarea>{% endmacro -%}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -19,14 +20,14 @@
     </form>
     <form action="/next" method="post">
       <label for="next-grid">Current grid</label>
-      <textarea id="next-grid" name="grid" rows="20" cols="40">{{ grid }}</textarea>
+      {{ grid_field("next-grid", grid) }}
       <button type="submit">Next</button>
     </form>
     <form action="/save" method="post">
       <label for="save-name">File name</label>
       <input id="save-name" type="text" name="name">
       <label for="save-grid">Current grid</label>
-      <textarea id="save-grid" name="grid" rows="20" cols="40">{{ grid }}</textarea>
+      {{ grid_field("save-grid", grid) }}
       <button type="submit">Save</button>
     </form>
   </body>
