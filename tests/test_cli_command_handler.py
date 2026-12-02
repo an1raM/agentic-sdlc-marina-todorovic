@@ -1,5 +1,6 @@
 from io import StringIO
 
+from gameoflife.codec import parse
 from gameoflife.command_handler import CommandHandler
 from gameoflife.grid_file_io import GridFileIO
 from gameoflife.presenter import TerminalPresenter
@@ -39,3 +40,27 @@ def test_cli_be_001_1_s2_given_quit_or_eof_when_handled_then_session_ends(tmp_pa
     # THEN
     assert quit_result is False
     assert eof_result is False
+
+
+def test_cli_be_002_1_s1_given_current_grid_when_next_then_next_is_current(
+    monkeypatch, living_cells, tmp_path
+):
+    # GIVEN
+    output = StringIO()
+    handler = CommandHandler(GridFileIO(tmp_path), TerminalPresenter(output))
+    handler.current_grid = parse(".....\n..*..\n..*..\n..*..\n.....")
+
+    def fail_on_read(*args, **kwargs):
+        raise AssertionError("unexpected file read")
+
+    monkeypatch.setattr(GridFileIO, "read_grid", fail_on_read)
+    files_before = list(tmp_path.iterdir())
+
+    # WHEN
+    result = handler.handle("next")
+
+    # THEN
+    assert result is True
+    assert output.getvalue() == ".....\n.....\n.***.\n.....\n.....\n"
+    assert living_cells(handler.current_grid) == {(2, 1), (2, 2), (2, 3)}
+    assert list(tmp_path.iterdir()) == files_before
