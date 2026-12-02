@@ -120,3 +120,17 @@ def test_engine_story_001_s1_given_blinker_when_next_then_vertical():
 
     # THEN
     assert living_cells(next_grid) == {(1, 2), (2, 2), (3, 2)}
+
+
+def test_engine_story_001_s2_given_dead_cell_with_3_nbrs_when_next_then_born():
+    # GIVEN
+    cells = [[False] * 3 for _ in range(3)]
+    for row, column in [(0, 0), (0, 1), (1, 0)]:
+        cells[row][column] = True
+    grid = Grid(cells)
+
+    # WHEN
+    next_grid = next_generation(grid)
+
+    # THEN
+    assert next_grid.is_alive(1, 1)
