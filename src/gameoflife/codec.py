@@ -23,6 +23,8 @@ def _validate(lines):
 def parse(text):
     lines = text.splitlines()
     _validate(lines)
+    if not any(lines):
+        raise InvalidGridError("Grid must contain at least one cell")
     cells = [[symbol == LIVING for symbol in line] for line in lines]
     return Grid(cells)
 

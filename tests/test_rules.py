@@ -5,16 +5,9 @@ from gameoflife.grid import Grid
 from gameoflife.rules import next_generation
 
 
-def living_cells(grid):
-    return {
-        (row, column)
-        for row in range(grid.rows)
-        for column in range(grid.columns)
-        if grid.is_alive(row, column)
-    }
-
-
-def test_engine_be_001_1_s1_given_mixed_cells_when_next_then_rules_apply():
+def test_engine_be_001_1_s1_given_mixed_cells_when_next_then_rules_apply(
+    living_cells,
+):
     # GIVEN
     cells = [[False] * 8 for _ in range(8)]
     for row, column in [
@@ -46,7 +39,9 @@ def test_engine_be_001_1_s1_given_mixed_cells_when_next_then_rules_apply():
     }
 
 
-def test_engine_be_001_1_s2_given_corner_cells_when_next_then_no_wrap():
+def test_engine_be_001_1_s2_given_corner_cells_when_next_then_no_wrap(
+    living_cells,
+):
     # GIVEN
     cells = [[False] * 5 for _ in range(5)]
     for row, column in [(0, 0), (0, 4), (4, 0)]:
@@ -64,7 +59,9 @@ def test_engine_be_001_1_s2_given_corner_cells_when_next_then_no_wrap():
     assert not next_grid.is_alive(4, 4)
 
 
-def test_engine_be_001_1_s3_given_valid_grid_when_next_then_no_io(monkeypatch):
+def test_engine_be_001_1_s3_given_valid_grid_when_next_then_no_io(
+    monkeypatch, living_cells
+):
     # GIVEN
     grid = Grid(
         [
@@ -90,7 +87,9 @@ def test_engine_be_001_1_s3_given_valid_grid_when_next_then_no_io(monkeypatch):
     assert living_cells(next_grid) == {(1, 0), (1, 1), (1, 2)}
 
 
-def test_engine_be_001_1_s4_given_100x100_grid_when_next_then_under_one_second():
+def test_engine_be_001_1_s4_given_100x100_grid_when_next_then_under_one_second(
+    living_cells,
+):
     # GIVEN
     cells = [[False] * 100 for _ in range(100)]
     for row, column in [(10, 10), (10, 11), (11, 10), (11, 11)]:
@@ -108,7 +107,7 @@ def test_engine_be_001_1_s4_given_100x100_grid_when_next_then_under_one_second()
     assert living_cells(next_grid) == {(10, 10), (10, 11), (11, 10), (11, 11)}
 
 
-def test_engine_story_001_s1_given_blinker_when_next_then_vertical():
+def test_engine_story_001_s1_given_blinker_when_next_then_vertical(living_cells):
     # GIVEN
     cells = [[False] * 5 for _ in range(5)]
     for row, column in [(2, 1), (2, 2), (2, 3)]:
@@ -166,7 +165,9 @@ def test_engine_story_001_s3_given_dead_and_live_cells_when_next_then_deaths():
     assert not next_grid.is_alive(6, 1)
 
 
-def test_engine_story_001_s4_given_edge_blinker_when_next_then_no_wrap():
+def test_engine_story_001_s4_given_edge_blinker_when_next_then_no_wrap(
+    living_cells,
+):
     # GIVEN
     cells = [[False] * 5 for _ in range(5)]
     for row in (1, 2, 3):
