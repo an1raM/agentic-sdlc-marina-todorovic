@@ -122,7 +122,7 @@ change what the tests assert.
 
 After every file write, run this exact command from the repository root:
 
-    docker build -q -t kata-tests . && docker run --rm kata-tests
+    docker build -q -t kata-tests . && docker run --rm kata-tests pytest tests/
 
 - RED and GREEN are confirmed only by this command. Show the user the failing test
   and error for RED, and the summary line for GREEN.
