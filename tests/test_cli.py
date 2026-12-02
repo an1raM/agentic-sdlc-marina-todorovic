@@ -156,3 +156,21 @@ def test_cli_story_004_s3_given_invalid_file_when_load_then_error_and_continues(
     assert "X" in output.getvalue()
     assert "***" not in output.getvalue()
     assert output.getvalue().endswith("> ")
+
+
+def test_cli_story_004_s4_given_unknown_or_incomplete_when_entered_then_continues(
+    tmp_path,
+):
+    # GIVEN
+    commands = StringIO("foo\nload\nsave\nnext extra\nquit\n")
+    output = StringIO()
+
+    # WHEN
+    exit_code = run_session(commands, output, tmp_path)
+
+    # THEN
+    rendered = output.getvalue()
+    assert exit_code == 0
+    assert rendered.count("Error") == 4
+    assert "Saved" not in rendered
+    assert rendered.endswith("> ")

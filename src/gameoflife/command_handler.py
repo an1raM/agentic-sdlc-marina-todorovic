@@ -19,10 +19,12 @@ class CommandHandler:
             return False
         if len(parts) == 2 and parts[0] == "load":
             self._load(parts[1])
-        if parts == ["next"]:
+        elif parts == ["next"]:
             self._next()
-        if len(parts) == 2 and parts[0] == "save":
+        elif len(parts) == 2 and parts[0] == "save":
             self._save(parts[1])
+        else:
+            self._presenter.show_error("Unknown or incomplete command")
         return True
 
     def _load(self, name):
