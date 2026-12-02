@@ -134,3 +134,33 @@ def test_engine_story_001_s2_given_dead_cell_with_3_nbrs_when_next_then_born():
 
     # THEN
     assert next_grid.is_alive(1, 1)
+
+
+def test_engine_story_001_s3_given_dead_and_live_cells_when_next_then_deaths():
+    # GIVEN
+    cells = [[False] * 8 for _ in range(8)]
+    for row, column in [
+        (0, 0),
+        (1, 2),
+        (2, 1),
+        (2, 2),
+        (2, 3),
+        (3, 2),
+        (4, 4),
+        (4, 5),
+        (5, 0),
+        (5, 1),
+        (5, 2),
+        (6, 0),
+    ]:
+        cells[row][column] = True
+    grid = Grid(cells)
+
+    # WHEN
+    next_grid = next_generation(grid)
+
+    # THEN
+    assert not next_grid.is_alive(0, 0)
+    assert not next_grid.is_alive(2, 2)
+    assert not next_grid.is_alive(5, 5)
+    assert not next_grid.is_alive(6, 1)
