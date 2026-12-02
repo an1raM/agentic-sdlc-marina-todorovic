@@ -4,7 +4,7 @@ from gameoflife.codec import format_grid, parse
 
 
 class InvalidFileNameError(ValueError):
-    """Raised when a grid file name contains a path separator."""
+    """Raised when a grid file name is not allowed."""
 
 
 class GridFileIO:

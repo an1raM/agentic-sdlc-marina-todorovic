@@ -67,3 +67,22 @@ def test_web_fe_001_1_s2_given_get_root_when_rendered_then_empty_grid_forms_no_j
     assert 'action="/save"' in body
     assert "<script" not in body
     assert "javascript:" not in body
+
+
+def test_web_story_005_s1_given_traversal_name_when_load_then_error_no_file_access(
+    tmp_path,
+):
+    # GIVEN
+    app = create_app(tmp_path / "no-such-grids-dir")
+    client = app.test_client()
+
+    # WHEN
+    response = client.post("/load", data={"name": "../secret.txt"})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert 'role="alert"' in body
+    assert "Invalid grid file name" in body
+    assert '<pre id="grid"></pre>' in body
+    assert not (tmp_path / "no-such-grids-dir").exists()

@@ -5,13 +5,29 @@ codec and rules and the Grid File I/O for ``grids/``. No JavaScript.
 """
 
 import os
+import re
 from pathlib import Path
 
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
-from gameoflife.grid_file_io import GridFileIO
+from gameoflife.grid_file_io import GridFileIO, InvalidFileNameError
 
 DEFAULT_GRIDS_DIR = Path(os.environ.get("GRIDS_DIR", "grids"))
+
+# ADR-006: Web UI file names match ^[A-Za-z0-9_-]+\.txt$
+FILE_NAME_PATTERN = re.compile(r"^[A-Za-z0-9_-]+\.txt$")
+FILE_NAME_RULE = r"^[A-Za-z0-9_-]+\.txt$"
+
+
+def validate_file_name(name):
+    """Reject file names that do not match the ADR-006 rule before file access.
+
+    One shared check for Web UI load and save; raises InvalidFileNameError.
+    """
+    if not name or not FILE_NAME_PATTERN.fullmatch(name):
+        raise InvalidFileNameError(
+            f"Invalid grid file name {name!r}; name must match {FILE_NAME_RULE}"
+        )
 
 
 def render_page(grid, error=None):
@@ -26,6 +42,15 @@ def create_app(grids_dir):
 
     @app.get("/")
     def index():
+        return render_page(grid="")
+
+    @app.post("/load")
+    def load():
+        name = request.form.get("name", "")
+        try:
+            validate_file_name(name)
+        except InvalidFileNameError as error:
+            return render_page(grid="", error=str(error))
         return render_page(grid="")
 
     return app
