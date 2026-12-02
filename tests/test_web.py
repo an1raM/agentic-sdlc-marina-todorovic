@@ -602,3 +602,22 @@ def test_web_fe_004_1_s4_given_invalid_grid_when_save_rendered_then_error_no_js(
     assert 'role="status"' not in body
     assert "<script" not in body
     assert "javascript:" not in body
+
+
+def test_web_story_004_s1_given_undecodable_file_when_load_then_clear_error(
+    tmp_path,
+):
+    # GIVEN
+    (tmp_path / "bad_utf8.txt").write_bytes(b".*.\n.\xff*\n***")
+    app = create_app(tmp_path)
+    client = app.test_client()
+
+    # WHEN
+    response = client.post("/load", data={"name": "bad_utf8.txt"})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert 'role="alert"' in body
+    assert '<pre id="grid"></pre>' in body
+    assert "Set-Cookie" not in response.headers
