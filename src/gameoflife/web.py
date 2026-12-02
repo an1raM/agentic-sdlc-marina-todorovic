@@ -72,7 +72,11 @@ def create_app(grids_dir):
     @app.post("/next")
     def next_gen():
         grid_text = request.form.get("grid", "")
-        return render_page(grid=next_generation_text(grid_text))
+        try:
+            next_text = next_generation_text(grid_text)
+        except InvalidGridError as error:
+            return render_page(grid=grid_text, error=str(error))
+        return render_page(grid=next_text)
 
     @app.post("/save")
     def save():

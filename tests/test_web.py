@@ -486,3 +486,23 @@ def test_web_fe_004_1_s2_given_missing_file_when_rendered_then_error_no_js(
     assert '<pre id="grid"></pre>' in body
     assert "<script" not in body
     assert "javascript:" not in body
+
+
+def test_web_story_004_s3_given_invalid_grid_on_next_when_next_then_clear_error(
+    tmp_path,
+):
+    # GIVEN
+    app = create_app(tmp_path)
+    client = app.test_client()
+    grid_text = ".*.\n.X*\n***"
+
+    # WHEN
+    response = client.post("/next", data={"grid": grid_text})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert 'role="alert"' in body
+    assert '<pre id="grid">.*.\n.X*\n***</pre>' in body
+    assert 'role="status"' not in body
+    assert "Set-Cookie" not in response.headers
