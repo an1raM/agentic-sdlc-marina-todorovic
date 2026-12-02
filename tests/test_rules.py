@@ -1,4 +1,5 @@
 import builtins
+import time
 
 from gameoflife.grid import Grid
 from gameoflife.rules import next_generation
@@ -87,3 +88,21 @@ def test_engine_be_001_1_s3_given_valid_grid_when_next_then_no_io(monkeypatch):
 
     # THEN
     assert living_cells(next_grid) == {(1, 0), (1, 1), (1, 2)}
+
+
+def test_engine_be_001_1_s4_given_100x100_grid_when_next_then_under_one_second():
+    # GIVEN
+    cells = [[False] * 100 for _ in range(100)]
+    for row, column in [(10, 10), (10, 11), (11, 10), (11, 11)]:
+        cells[row][column] = True
+    grid = Grid(cells)
+
+    # WHEN
+    start = time.perf_counter()
+    next_grid = next_generation(grid)
+    elapsed = time.perf_counter() - start
+
+    # THEN
+    assert elapsed < 1.0
+    assert (next_grid.rows, next_grid.columns) == (100, 100)
+    assert living_cells(next_grid) == {(10, 10), (10, 11), (11, 10), (11, 11)}
