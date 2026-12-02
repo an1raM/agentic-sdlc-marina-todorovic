@@ -28,7 +28,7 @@ class CommandHandler:
         try:
             grid = self._grid_file_io.read_grid(name)
         except InvalidFileNameError as error:
-            self._presenter.show_error(str(error))
+            self._render_invalid_name(error)
             return
         self.current_grid = grid
         self._presenter.show_grid(grid)
@@ -45,6 +45,9 @@ class CommandHandler:
         try:
             self._grid_file_io.write_grid(name, self.current_grid)
         except InvalidFileNameError as error:
-            self._presenter.show_error(str(error))
+            self._render_invalid_name(error)
             return
         self._presenter.show_saved(name)
+
+    def _render_invalid_name(self, error):
+        self._presenter.show_error(str(error))
