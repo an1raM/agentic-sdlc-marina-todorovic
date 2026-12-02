@@ -293,3 +293,24 @@ def test_web_story_003_s1_given_valid_grid_when_save_then_file_written_and_confi
     assert (tmp_path / "saved.txt").read_text() == grid_text
     assert "Saved" in body
     assert "Set-Cookie" not in response.headers
+
+
+def test_web_be_003_1_s1_given_valid_save_when_processed_then_written_and_confirmed(
+    tmp_path,
+):
+    # GIVEN
+    app = create_app(tmp_path)
+    client = app.test_client()
+    grid_text = ".*.\n..*\n***"
+
+    # WHEN
+    response = client.post("/save", data={"name": "saved.txt", "grid": grid_text})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert (tmp_path / "saved.txt").read_text() == grid_text
+    assert "Invalid grid file name" not in body
+    assert 'role="alert"' not in body
+    assert 'role="status"' in body
+    assert "Set-Cookie" not in response.headers
