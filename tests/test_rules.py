@@ -106,3 +106,17 @@ def test_engine_be_001_1_s4_given_100x100_grid_when_next_then_under_one_second()
     assert elapsed < 1.0
     assert (next_grid.rows, next_grid.columns) == (100, 100)
     assert living_cells(next_grid) == {(10, 10), (10, 11), (11, 10), (11, 11)}
+
+
+def test_engine_story_001_s1_given_blinker_when_next_then_vertical():
+    # GIVEN
+    cells = [[False] * 5 for _ in range(5)]
+    for row, column in [(2, 1), (2, 2), (2, 3)]:
+        cells[row][column] = True
+    grid = Grid(cells)
+
+    # WHEN
+    next_grid = next_generation(grid)
+
+    # THEN
+    assert living_cells(next_grid) == {(1, 2), (2, 2), (3, 2)}
