@@ -86,3 +86,31 @@ def test_web_story_005_s1_given_traversal_name_when_load_then_error_no_file_acce
     assert "Invalid grid file name" in body
     assert '<pre id="grid"></pre>' in body
     assert not (tmp_path / "no-such-grids-dir").exists()
+
+
+def test_web_be_005_1_s1_given_invalid_and_valid_names_when_load_then_rule_applied(
+    tmp_path,
+):
+    # GIVEN
+    app = create_app(tmp_path)
+    client = app.test_client()
+    valid_grid = ".....\n..*..\n..*..\n..*..\n....."
+    # invalid names are rejected even though matching files exist on disk
+    (tmp_path / "a.b.txt").write_text(valid_grid)
+    (tmp_path / "grid").write_text(valid_grid)
+    (tmp_path / "grid 1.txt").write_text(valid_grid)
+
+    # WHEN / THEN each invalid name is rejected before any file access
+    for name in ("grid 1.txt", "a.b.txt", "grid"):
+        response = client.post("/load", data={"name": name})
+        body = response.get_data(as_text=True)
+        assert response.status_code == 200
+        assert 'role="alert"' in body
+        assert "Invalid grid file name" in body
+
+    # WHEN a name matching ^[A-Za-z0-9_-]+\.txt$ is given
+    accepted = client.post("/load", data={"name": "grid-1.txt"})
+
+    # THEN it is not rejected for an invalid name
+    assert accepted.status_code == 200
+    assert "Invalid grid file name" not in accepted.get_data(as_text=True)
