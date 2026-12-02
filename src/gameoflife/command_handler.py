@@ -20,6 +20,8 @@ class CommandHandler:
             self._load(parts[1])
         if parts == ["next"]:
             self._next()
+        if len(parts) == 2 and parts[0] == "save":
+            self._save(parts[1])
         return True
 
     def _load(self, name):
@@ -36,3 +38,13 @@ class CommandHandler:
             return
         self.current_grid = next_generation(self.current_grid)
         self._presenter.show_grid(self.current_grid)
+
+    def _save(self, name):
+        if self.current_grid is None:
+            return
+        try:
+            self._grid_file_io.write_grid(name, self.current_grid)
+        except InvalidFileNameError as error:
+            self._presenter.show_error(str(error))
+            return
+        self._presenter.show_saved(name)

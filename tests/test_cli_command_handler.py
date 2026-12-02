@@ -64,3 +64,28 @@ def test_cli_be_002_1_s1_given_current_grid_when_next_then_next_is_current(
     assert output.getvalue() == ".....\n.....\n.***.\n.....\n.....\n"
     assert living_cells(handler.current_grid) == {(2, 1), (2, 2), (2, 3)}
     assert list(tmp_path.iterdir()) == files_before
+
+
+def test_cli_be_003_1_s1_given_current_grid_when_save_then_written_to_grids(
+    tmp_path, living_cells
+):
+    # GIVEN
+    text = ".*.\n..*\n***"
+    handler = CommandHandler(GridFileIO(tmp_path), TerminalPresenter(StringIO()))
+    handler.current_grid = parse(text)
+
+    # WHEN
+    result = handler.handle("save saved.txt")
+
+    # THEN
+    assert result is True
+    assert (tmp_path / "saved.txt").read_text() == text
+    assert handler.current_grid.rows == 3
+    assert handler.current_grid.columns == 3
+    assert living_cells(handler.current_grid) == {
+        (0, 1),
+        (1, 2),
+        (2, 0),
+        (2, 1),
+        (2, 2),
+    }

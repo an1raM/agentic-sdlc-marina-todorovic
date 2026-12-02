@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from gameoflife.codec import parse
+from gameoflife.codec import format_grid, parse
 
 
 class InvalidFileNameError(ValueError):
@@ -16,6 +16,9 @@ class GridFileIO:
     def read_grid(self, name):
         text = self._resolve(name).read_text(encoding="utf-8")
         return parse(text)
+
+    def write_grid(self, name, grid):
+        self._resolve(name).write_text(format_grid(grid), encoding="utf-8")
 
     def _resolve(self, name):
         if "/" in name or "\\" in name:
