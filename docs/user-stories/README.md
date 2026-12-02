@@ -26,11 +26,11 @@ This directory contains user stories derived from the Game of Life Simulator arc
 | `CLI-STORY-002` | Advance to the next generation in the CLI | CLI | Supporting | Written | [`cli.md`](cli.md) | - |
 | `CLI-STORY-003` | Save the current generation from the CLI | CLI | Supporting | Written | [`cli.md`](cli.md) | - |
 | `CLI-STORY-004` | Show clear errors in the CLI: invalid grid file, missing file, rejected name, unknown command, next or save with no grid loaded | CLI | Supporting | Written | [`cli.md`](cli.md) | - |
-| `WEB-STORY-001` | Load a named grid file in the Web UI | WEB | Supporting | Not written yet | - | - |
-| `WEB-STORY-002` | Advance to the next generation in the Web UI | WEB | Supporting | Not written yet | - | - |
-| `WEB-STORY-003` | Save the current generation from the Web UI | WEB | Supporting | Not written yet | - | - |
-| `WEB-STORY-004` | Show a clear error for an invalid grid file in the Web UI | WEB | Supporting | Not written yet | - | - |
-| `WEB-STORY-005` | Reject invalid Web UI file names with a clear error | WEB | Supporting | Not written yet | - | - |
+| `WEB-STORY-001` | Load a named grid file in the Web UI | WEB | Supporting | Written | [`web.md`](web.md) | - |
+| `WEB-STORY-002` | Advance to the next generation in the Web UI | WEB | Supporting | Written | [`web.md`](web.md) | - |
+| `WEB-STORY-003` | Save the current generation from the Web UI | WEB | Supporting | Written | [`web.md`](web.md) | - |
+| `WEB-STORY-004` | Show clear errors in the Web UI: invalid grid, missing file | WEB | Supporting | Written | [`web.md`](web.md) | - |
+| `WEB-STORY-005` | Reject invalid Web UI file names with a clear error | WEB | Supporting | Written | [`web.md`](web.md) | - |
 
 ## Pareto Progress
 
