@@ -543,3 +543,23 @@ def test_web_fe_004_1_s3_given_invalid_grid_when_next_rendered_then_error_no_js(
     assert 'role="status"' not in body
     assert "<script" not in body
     assert "javascript:" not in body
+
+
+def test_web_story_004_s4_given_invalid_grid_on_save_when_save_then_error_no_write(
+    tmp_path,
+):
+    # GIVEN
+    app = create_app(tmp_path)
+    client = app.test_client()
+    grid_text = ".*.\n.X*\n***"
+
+    # WHEN
+    response = client.post("/save", data={"name": "saved.txt", "grid": grid_text})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert 'role="alert"' in body
+    assert not (tmp_path / "saved.txt").exists()
+    assert list(tmp_path.iterdir()) == []
+    assert "Set-Cookie" not in response.headers

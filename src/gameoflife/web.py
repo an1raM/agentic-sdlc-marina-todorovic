@@ -86,8 +86,16 @@ def create_app(grids_dir):
             validate_file_name(name)
         except InvalidFileNameError as error:
             return render_page(grid=grid_text, error=str(error))
-        canonical = validate_grid_text(grid_text)
-        grid_file_io.write_grid(name, parse(canonical))
+        try:
+            canonical = validate_grid_text(grid_text)
+        except InvalidGridError as error:
+            return render_page(grid=grid_text, error=str(error))
+        try:
+            grid_file_io.write_grid(name, parse(canonical))
+        except OSError as error:
+            return render_page(
+                grid=grid_text, error=f"Cannot write grid file {name!r}: {error}"
+            )
         return render_page(grid=canonical, message=f"Saved {name}")
 
     return app
