@@ -79,3 +79,22 @@ def test_cli_story_004_s1_given_path_separator_when_load_then_error_and_continue
     assert "Error" in rendered
     assert name in rendered
     assert secret_text not in rendered
+
+
+def test_cli_story_003_s1_given_current_grid_when_save_then_named_file_and_confirmation(
+    tmp_path,
+):
+    # GIVEN
+    text = ".*.\n..*\n***"
+    (tmp_path / "glider.txt").write_text(text)
+    commands = StringIO("load glider.txt\nsave saved.txt\nquit\n")
+    output = StringIO()
+
+    # WHEN
+    exit_code = run_session(commands, output, tmp_path)
+
+    # THEN
+    assert exit_code == 0
+    assert (tmp_path / "saved.txt").read_text() == text
+    assert "Saved saved.txt" in output.getvalue()
+    assert (tmp_path / "glider.txt").read_text() == text
