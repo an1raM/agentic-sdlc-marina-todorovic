@@ -25,7 +25,7 @@ You read architecture documents and produce testable user stories with full deco
 
 ## Workflow
 
-1. Read the architecture document(s) in `architecture/`
+1. Read the architecture document(s) in `docs/architecture/`
 2. Extract domains (bounded contexts) and components
 3. Generate a prioritized story list with Pareto analysis (20% core = 80% value)
 4. For each story, generate a complete bundle: Original + FE + BE + INFRA
@@ -107,12 +107,13 @@ Implementation order is INFRA first, then BE, then FE, then the original story e
 ## INFRA Story Requirements
 
 Every original story gets INFRA sub-stories for: deployment, data store, event handling and monitoring, adapted to this architecture:
-- **Deployment**: Docker only, run locally. No AWS, Lambda, DynamoDB, SAM or CloudFormation.
+- **Deployment**: Docker on localhost only. No AWS, Lambda, DynamoDB, SAM or CloudFormation. Follow ADR-007 and Chapter 7, sections 7.2 and 7.3.
   - The image builds from the `Dockerfile` with `docker build -t kata-tests .`
-  - Dependencies are installed from `requirements.txt` during the build.
-  - pytest discovers the tests in `tests/` and imports the code from `src/`.
-  - Tests run inside the container with `docker run --rm kata-tests`.
-  - Docker is the course's build and test environment (Module 4), so reference `Dockerfile` and `.github/workflows/ci.yml` for these scenarios. It does not change how the player runs the application (Chapter 7).
+  - `docker run -p 8000:8000 kata-tests` starts the Flask backend and Web UI on port 8000.
+  - Tests run with `docker run --rm kata-tests pytest tests/`.
+  - The CLI runs with `docker run --rm -it kata-tests python -m gameoflife.cli`.
+  - The `grids/` folder is inside the container; it persists only if mounted with `-v "$(pwd)/grids:/app/grids"`.
+  - Docker is the packaging and run environment. It does not change how the application is designed. Reference `Dockerfile` and `.github/workflows/ci.yml` where relevant.
 - **Data store**: the `grids/` folder of plain text files. There is no database.
 - **Event handling**: the architecture has no events or queues. Write one line saying not applicable and do not invent any.
 - **Monitoring and observability**: only what the architecture defines (error messages shown to the player, Chapter 8). Do not add logging, metrics or tooling the architecture does not describe.
@@ -120,7 +121,7 @@ Every original story gets INFRA sub-stories for: deployment, data store, event h
 ## Architecture Reference Rules
 
 - Every story, sub-story and INFRA story has an "Architecture references" line.
-- A reference names a chapter file and section (for example `architecture/05-building-block-view.md`, section 5.3.1), and where relevant an ADR number (ADR-001 to ADR-006), a diagram file or a quality scenario ID (Q-1 and so on).
+- A reference names a chapter file and section (for example `docs/architecture/05-building-block-view.md`, section 5.3.1), and where relevant an ADR number (ADR-001 to ADR-006), a diagram file or a quality scenario ID (Q-1 and so on).
 - Open the referenced file and check that the section exists. Never reference a section that you have not read.
 - Stories must not add requirements that the architecture does not support. If a story needs something the architecture leaves open, list it as an open point and ask the user.
 - Keep the traceability chain: architecture section, then story, then sub-story, then scenario.

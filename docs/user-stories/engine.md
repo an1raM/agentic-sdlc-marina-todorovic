@@ -1,7 +1,7 @@
 # ENGINE-STORY-001: Compute next generation with Conway's rules on a fixed-size grid
 
 **Priority**: Core (Pareto 20%)
-**Architecture references**: `architecture/01-introduction-and-goals.md` §1.1 (F-2, F-5), §1.2; `architecture/04-solution-strategy.md` §4.1, §4.2, §4.3; `architecture/05-building-block-view.md` §5.1, §5.3.1; `architecture/06-runtime-view.md` §6.1, §6.2.2, §6.5; `architecture/08-cross-cutting-concepts.md` §8.1, §8.3; `architecture/10-quality-requirements.md` Q-1, Q-2, Q-5; `architecture/09-architecture-decisions.md` ADR-001, ADR-003; `architecture/diagrams/c4-component-engine.puml`, `architecture/diagrams/sequence-cli-load-and-next.puml`, `architecture/diagrams/sequence-webui-next.puml`
+**Architecture references**: `docs/architecture/01-introduction-and-goals.md` §1.1 (F-2, F-5), §1.2; `docs/architecture/04-solution-strategy.md` §4.1, §4.2, §4.3; `docs/architecture/05-building-block-view.md` §5.1, §5.3.1; `docs/architecture/06-runtime-view.md` §6.1, §6.2.2, §6.5; `docs/architecture/08-cross-cutting-concepts.md` §8.1, §8.3; `docs/architecture/10-quality-requirements.md` Q-1, Q-2, Q-5; `docs/architecture/09-architecture-decisions.md` ADR-001, ADR-003; `docs/architecture/diagrams/c4-component-engine.puml`, `docs/architecture/diagrams/sequence-cli-load-and-next.puml`, `docs/architecture/diagrams/sequence-webui-next.puml`
 
 AS A player I WANT the simulator to compute the next generation of my grid using Conway's rules SO THAT I can see how my pattern evolves.
 
@@ -82,9 +82,9 @@ AS A player I WANT the simulator to compute the next generation of my grid using
 
 ### ENGINE-INFRA-001.1: Provide a Python runtime for engine execution
 
-**Architecture references**: `architecture/02-constraints.md` T-1; `architecture/07-deployment-view.md` §7.1, §7.2; `architecture/08-cross-cutting-concepts.md` §8.2; `architecture/09-architecture-decisions.md` ADR-001; `Dockerfile`; `.github/workflows/ci.yml`
+**Architecture references**: `docs/architecture/02-constraints.md` T-1; `docs/architecture/07-deployment-view.md` §7.1, §7.2; `docs/architecture/08-cross-cutting-concepts.md` §8.2; `docs/architecture/09-architecture-decisions.md` ADR-001, ADR-007; `Dockerfile`; `.github/workflows/ci.yml`
 
-The engine runs as part of the simulator host Python runtime. Docker is the build and test environment and does not change how the player runs the application. The data store is the `grids/` folder of plain text files, accessed by the interfaces and not by the engine. No separate engine service, database, or event infrastructure is introduced.
+The engine runs as part of the simulator host Python runtime. Docker is the packaging and run environment for the Web UI, CLI and tests and does not change how the application is designed. The data store is the `grids/` folder of plain text files, accessed by the interfaces and not by the engine. No separate engine service, database, or event infrastructure is introduced.
 
 #### Scenarios
 
@@ -132,7 +132,7 @@ The engine runs as part of the simulator host Python runtime. Docker is the buil
 
 **THEN**
 * the Docker image builds successfully
-* the image provides Python 3.12 for running the engine code in the build and test environment
+* the image provides Python 3.12 for running the engine code in the container
 
 ##### SCENARIO 4: Dependencies are installed during the build
 
@@ -151,7 +151,7 @@ The engine runs as part of the simulator host Python runtime. Docker is the buil
 
 ### ENGINE-BE-001.1: Compute next generation in the Rules Engine
 
-**Architecture references**: `architecture/01-introduction-and-goals.md` F-2, §1.4 decision 2; `architecture/04-solution-strategy.md` §4.1, §4.2, §4.3; `architecture/05-building-block-view.md` §5.3.1; `architecture/08-cross-cutting-concepts.md` §8.1, §8.3; `architecture/10-quality-requirements.md` Q-1, Q-2, Q-4, Q-5; `architecture/09-architecture-decisions.md` ADR-001, ADR-003
+**Architecture references**: `docs/architecture/01-introduction-and-goals.md` F-2, §1.4 decision 2; `docs/architecture/04-solution-strategy.md` §4.1, §4.2, §4.3; `docs/architecture/05-building-block-view.md` §5.3.1; `docs/architecture/08-cross-cutting-concepts.md` §8.1, §8.3; `docs/architecture/10-quality-requirements.md` Q-1, Q-2, Q-4, Q-5; `docs/architecture/09-architecture-decisions.md` ADR-001, ADR-003
 
 The Rules Engine computes the next generation from the Grid Model using Conway's rules. It has no file, terminal, or HTTP I/O.
 
@@ -213,13 +213,13 @@ The Rules Engine computes the next generation from the Grid Model using Conway's
 
 **THEN**
 * the next generation is produced within the target stated by the architecture: under 1 second
-* the exact measurement method and reference hardware remain an open point per `architecture/10-quality-requirements.md` §10.3
+* the exact measurement method and reference hardware remain an open point per `docs/architecture/10-quality-requirements.md` §10.3
 
 FE: not applicable, presentation is covered by the CLI and WEB stories.
 # ENGINE-STORY-002: Parse, validate, and format grid text in the agreed plain-text format
 
 **Priority**: Core (Pareto 20%)
-**Architecture references**: `architecture/01-introduction-and-goals.md` §1.1 (F-1, F-4, F-6), §1.2; `architecture/04-solution-strategy.md` §4.1, §4.2, §4.3; `architecture/05-building-block-view.md` §5.1, §5.3.1; `architecture/06-runtime-view.md` §6.3.1, §6.4, §6.5; `architecture/08-cross-cutting-concepts.md` §8.1, §8.2, §8.3; `architecture/10-quality-requirements.md` Q-3, Q-4, Q-6; `architecture/11-risks-and-technical-debts.md` R-4; `architecture/09-architecture-decisions.md` ADR-001, ADR-002; `architecture/diagrams/c4-component-engine.puml`, `architecture/diagrams/sequence-save-generation.puml`, `architecture/diagrams/sequence-invalid-file.puml`
+**Architecture references**: `docs/architecture/01-introduction-and-goals.md` §1.1 (F-1, F-4, F-6), §1.2; `docs/architecture/04-solution-strategy.md` §4.1, §4.2, §4.3; `docs/architecture/05-building-block-view.md` §5.1, §5.3.1; `docs/architecture/06-runtime-view.md` §6.3.1, §6.4, §6.5; `docs/architecture/08-cross-cutting-concepts.md` §8.1, §8.2, §8.3; `docs/architecture/10-quality-requirements.md` Q-3, Q-4, Q-6; `docs/architecture/11-risks-and-technical-debts.md` R-4; `docs/architecture/09-architecture-decisions.md` ADR-001, ADR-002; `docs/architecture/diagrams/c4-component-engine.puml`, `docs/architecture/diagrams/sequence-save-generation.puml`, `docs/architecture/diagrams/sequence-invalid-file.puml`
 
 AS A player I WANT grid files to be read and saved in a clear plain-text format SO THAT I can create, understand, and reuse grids reliably.
 
@@ -314,9 +314,9 @@ AS A player I WANT grid files to be read and saved in a clear plain-text format 
 
 ### ENGINE-INFRA-002.1: Provide plain-text grid file storage for interfaces
 
-**Architecture references**: `architecture/02-constraints.md` T-1, T-4; `architecture/07-deployment-view.md` §7.1, §7.2; `architecture/08-cross-cutting-concepts.md` §8.2, §8.4; `architecture/09-architecture-decisions.md` ADR-001, ADR-002; `Dockerfile`; `.github/workflows/ci.yml`
+**Architecture references**: `docs/architecture/02-constraints.md` T-1, T-4; `docs/architecture/07-deployment-view.md` §7.1, §7.2; `docs/architecture/08-cross-cutting-concepts.md` §8.2, §8.4; `docs/architecture/09-architecture-decisions.md` ADR-001, ADR-002, ADR-007; `Dockerfile`; `.github/workflows/ci.yml`
 
-The data store is the `grids/` folder of plain text files. The engine parses and formats grid text but has no file I/O; interfaces read and write grid files. Docker is the build and test environment and does not change how the player runs the application.
+The data store is the `grids/` folder of plain text files. The engine parses and formats grid text but has no file I/O; interfaces read and write grid files. Docker is the packaging and run environment for the Web UI, CLI and tests and does not change how the application is designed.
 
 #### Scenarios
 
@@ -331,8 +331,9 @@ The data store is the `grids/` folder of plain text files. The engine parses and
 * a player loads or saves a grid through an interface
 
 **THEN**
-* the `grids/` folder on the host file system is available for plain text grid files
+* the `grids/` folder inside the container at `/app/grids` is available for plain text grid files and contains the sample grids
 * interfaces access the grid files; the engine does not read or write files
+* grids saved by the Web UI or CLI persist only if `/app/grids` is mounted, for example `docker run -p 8000:8000 -v "$(pwd)/grids:/app/grids" kata-tests`
 
 ##### SCENARIO 2: No database, no events, limited monitoring
 
@@ -347,7 +348,7 @@ The data store is the `grids/` folder of plain text files. The engine parses and
 **THEN**
 * no database is required
 * event handling is not applicable because the architecture defines no events or queues
-* monitoring and logging follow `architecture/08-cross-cutting-concepts.md` §8.2 and §8.4: errors are reported directly to the player through the calling interface; no logging requirement is specified and the engine cannot produce log output
+* monitoring and logging follow `docs/architecture/08-cross-cutting-concepts.md` §8.2 and §8.4: errors are reported directly to the player through the calling interface; no logging requirement is specified and the engine cannot produce log output
 
 ##### SCENARIO 3: Pytest discovers tests and imports source code in the container
 
@@ -373,7 +374,7 @@ The data store is the `grids/` folder of plain text files. The engine parses and
 * Docker is available on the developer machine
 
 **WHEN**
-* a developer runs `docker run --rm kata-tests`
+* a developer runs `docker run --rm kata-tests pytest tests/`
 
 **THEN**
 * the tests run inside the container
@@ -381,7 +382,7 @@ The data store is the `grids/` folder of plain text files. The engine parses and
 
 ### ENGINE-BE-002.1: Parse and format grid text in the Grid Text Codec
 
-**Architecture references**: `architecture/01-introduction-and-goals.md` F-1, F-4, F-6; `architecture/04-solution-strategy.md` §4.1, §4.2, §4.3; `architecture/05-building-block-view.md` §5.3.1; `architecture/06-runtime-view.md` §6.3.1, §6.4, §6.5; `architecture/08-cross-cutting-concepts.md` §8.1, §8.2, §8.3; `architecture/10-quality-requirements.md` Q-3, Q-4, Q-6; `architecture/11-risks-and-technical-debts.md` R-4; `architecture/09-architecture-decisions.md` ADR-001, ADR-002
+**Architecture references**: `docs/architecture/01-introduction-and-goals.md` F-1, F-4, F-6; `docs/architecture/04-solution-strategy.md` §4.1, §4.2, §4.3; `docs/architecture/05-building-block-view.md` §5.3.1; `docs/architecture/06-runtime-view.md` §6.3.1, §6.4, §6.5; `docs/architecture/08-cross-cutting-concepts.md` §8.1, §8.2, §8.3; `docs/architecture/10-quality-requirements.md` Q-3, Q-4, Q-6; `docs/architecture/11-risks-and-technical-debts.md` R-4; `docs/architecture/09-architecture-decisions.md` ADR-001, ADR-002
 
 The Grid Text Codec parses headerless `*`/`.` text into the Grid Model and formats a grid back to text. It rejects invalid text and has no file, terminal, or HTTP I/O.
 

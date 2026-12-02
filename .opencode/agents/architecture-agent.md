@@ -43,20 +43,20 @@ Work chapter by chapter through the arc42 template. After generating each chapte
 ## Output Format
 
 Each chapter goes in a separate file:
-- `architecture/01-introduction-and-goals.md`
-- `architecture/02-constraints.md`
-- `architecture/03-context-and-scope.md`
-- `architecture/04-solution-strategy.md`
-- `architecture/05-building-block-view.md`
-- `architecture/06-runtime-view.md`
-- `architecture/07-deployment-view.md`
-- `architecture/08-cross-cutting-concepts.md`
-- `architecture/09-architecture-decisions.md`
-- `architecture/10-quality-requirements.md`
-- `architecture/11-risks-and-technical-debts.md`
-- `architecture/12-glossary.md`
+- `docs/architecture/01-introduction-and-goals.md`
+- `docs/architecture/02-constraints.md`
+- `docs/architecture/03-context-and-scope.md`
+- `docs/architecture/04-solution-strategy.md`
+- `docs/architecture/05-building-block-view.md`
+- `docs/architecture/06-runtime-view.md`
+- `docs/architecture/07-deployment-view.md`
+- `docs/architecture/08-cross-cutting-concepts.md`
+- `docs/architecture/09-architecture-decisions.md`
+- `docs/architecture/10-quality-requirements.md`
+- `docs/architecture/11-risks-and-technical-debts.md`
+- `docs/architecture/12-glossary.md`
 
-Diagrams go in `architecture/diagrams/` as `.puml` files: `c4-context.puml`, `c4-container.puml` and `c4-component-<name>.puml`.
+Diagrams go in `docs/architecture/diagrams/` as `.puml` files: `c4-context.puml`, `c4-container.puml` and `c4-component-<name>.puml`.
 
 ## C4 PlantUML Template
 
@@ -94,7 +94,7 @@ Write ADRs in Chapter 9, numbered ADR-001, ADR-002 and so on:
     **Consequences:**
     - <Trade-off or follow-up>
 
-Keep the existing ADR-001 in `architecture/09-architecture-decisions.md` and add new ADRs after it.
+Keep the existing ADR-001 in `docs/architecture/09-architecture-decisions.md` and add new ADRs after it.
 
 ## Architectural Principles
 

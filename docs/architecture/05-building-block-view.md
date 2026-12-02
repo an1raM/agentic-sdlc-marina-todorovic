@@ -64,9 +64,12 @@ Source: [`c4-component-cli.puml`](diagrams/c4-component-cli.puml).
 
 | Component | Responsibility |
 | --- | --- |
-| Command Handler | Interprets load, next and save commands from the terminal and coordinates the other CLI components. |
+| Command Handler | Interprets load, next, save and quit commands from the terminal and coordinates the other CLI components. |
 | Grid File I/O | Reads starting grid files and writes saved generations as plain text. |
 | Terminal Presenter | Renders grids and clear error messages in the terminal. |
+
+The interactive session, command set, session state, file-name handling, terminal
+rendering and error-handling behaviour are defined in ADR-009.
 
 ### 5.3.3 Flask backend
 

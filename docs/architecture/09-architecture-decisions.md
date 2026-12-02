@@ -1,7 +1,7 @@
 # 9. Architecture Decisions
 
 This chapter records the significant architecture decisions. ADR-001 is the existing
-decision from the repository; ADR-002 to ADR-004 capture the choices made after
+decision from the repository; ADR-002 to ADR-009 capture the choices made after
 Chapter 1.
 
 ## ADR-001: Use Python with a Shared Core Library and Plain Text Grid Files
@@ -204,3 +204,128 @@ implementation.
   served page
 - The CLI does not use this rule, so Web UI and CLI file-name handling differ
 - R-9 and TD-1 in Chapter 11 are resolved by this decision
+
+## ADR-007: Docker Packaging
+
+**Status:** Accepted
+
+**Context:**
+The system needs a defined packaging and run environment for the Flask backend, Web
+UI, CLI and tests, without changing the application architecture.
+
+**Decision:**
+- One Docker image, built with `docker build -t kata-tests .`.
+- The default command (`docker run -p 8000:8000 kata-tests`) starts the Flask backend
+  on port 8000, listening on `0.0.0.0` inside the container, and serves the Web UI.
+- Tests run in the same image: `docker run --rm kata-tests pytest tests/`.
+- The CLI runs in the same image, for example:
+  `docker run --rm -it kata-tests python -m gameoflife.cli`.
+- Docker is the packaging and run environment; it does not change the architecture of
+  the application.
+
+**Rationale:**
+- A single image provides one packaging and run environment for the existing
+  interfaces, engine and tests.
+- Using the same image for Web UI, CLI and tests keeps the runtime environment
+  consistent.
+- Treating Docker as packaging only preserves the existing architecture decisions,
+  including the shared in-process Game Engine and I/O in interfaces.
+
+**Consequences:**
+- Chapter 7 deployment requirements and notes must reflect the Docker image, default
+  Web UI command, port mapping, CLI/test commands, and the container `grids/`
+  location.
+- Port 8000 and `0.0.0.0` listening are specified for the default Docker Web UI run;
+  other host/network details not covered by ADR-007 remain open where not specified.
+- The `grids/` folder lives inside the container at `/app/grids`, and the image
+  contains the sample grids. Grids saved by the Web UI or CLI persist only if the
+  folder is mounted, for example:
+  `docker run -p 8000:8000 -v "$(pwd)/grids:/app/grids" kata-tests`.
+- The Docker image packages existing components; it does not introduce a separate
+  engine service, database, or new architectural boundary.
+
+## ADR-008: Web UI HTTP Interface (Server-Rendered Pages, No JavaScript)
+
+**Status:** Accepted
+
+**Context:**
+ADR-005 defines where the current grid lives for the Web UI and how load, next and
+save exchange grid text with Flask. A concrete HTTP interface is needed so the Web UI
+routes, form fields, rendering behavior and error handling are explicit, while keeping
+the server stateless and consistent with ADR-005 and ADR-006.
+
+**Decision:**
+- `GET /` serves the page with an empty grid.
+- `POST /load` form field: `name` -> page showing the loaded grid, or an error.
+- `POST /next` form field: `grid` -> page showing the next generation, or an error.
+- `POST /save` form fields: `name`, `grid` -> page with a confirmation, or an error.
+- The grid text travels in a form field and the page shows it again, so the server
+  keeps no state (consistent with ADR-005).
+- Errors are shown on the page. Invalid file names are rejected before any file access
+  (ADR-006).
+- The Web UI uses server-rendered pages with no JavaScript.
+
+**Rationale:**
+- Explicit routes and form fields make the Web UI/Flask boundary clear and testable.
+- Server-rendered pages with no JavaScript keep the Web UI simple and align with the
+  kata's minimal design.
+- Carrying grid text in form fields preserves the stateless server decision from
+  ADR-005.
+- Showing errors on the page and validating file names before file access gives clear,
+  safe feedback consistent with ADR-006.
+
+**Consequences:**
+- Flask handlers must implement the four routes above and render pages for both
+  success and error cases.
+- The browser sends grid text on `POST /next` and `POST /save`; the server does not
+  retain grid state between requests.
+- Load and save requests must validate `name` against the ADR-006 rule before any file
+  access and return a clear page error on invalid input.
+- Because the Web UI has no JavaScript, interactions are full-page form submissions
+  and responses.
+- ADR-008 refines ADR-005: where ADR-005 and Chapter 6.2 say Flask returns grid text,
+  the grid text is returned inside the rendered page (in a form field). The behaviour
+  is unchanged.
+
+## ADR-009: CLI Interface
+
+**Status:** Accepted
+
+**Context:**
+Chapter 5 and Chapter 6 describe the CLI components and runtime scenarios, but the
+interactive session behaviour, command set, file-name handling, terminal rendering and
+error-handling rules are not recorded as an architecture decision.
+
+**Decision:**
+- The CLI is one interactive session, started with `python -m gameoflife.cli`, with a
+  prompt. Commands: `load <name>`, `next`, `save <name>`, `quit`.
+- The CLI keeps the current grid for the session. `next` and `save` with no grid loaded
+  give a clear error.
+- File selection: `<name>` is a bare file name resolved inside `grids/`. A name
+  containing `/` or `\` is rejected with a clear error. The ADR-006 name rule stays Web
+  UI only.
+- Terminal rendering: the Terminal Presenter prints the grid as headerless rows of `*`
+  and `.`, one line per row, identical to the grid text. No borders, dimensions or
+  generation labels.
+- Any failure (invalid grid text, missing or unreadable file, unknown or incomplete
+  command, rejected name) shows a clear error message and the session continues. Exact
+  wording is not specified.
+
+**Rationale:**
+- A single interactive session with a kept current grid supports the load/next/save
+  workflow in one terminal run.
+- Resolving bare names inside `grids/` and rejecting `/` or `\` keeps CLI file selection
+  simple and bounded while leaving the ADR-006 Web UI name rule unchanged.
+- Headerless `*`/`.` output identical to the grid text keeps terminal rendering
+  consistent with the ADR-002 grid format.
+- Continuing after clear errors keeps the session usable after invalid input or file
+  problems.
+
+**Consequences:**
+- The CLI must maintain session state for the current grid and reject `next`/`save`
+  when no grid is loaded.
+- CLI file-name validation differs from the Web UI: it rejects `/` and `\` but does not
+  apply the ADR-006 character rule.
+- Terminal output contains no borders, dimensions or generation labels.
+- Error wording is implementation-defined, but failures must be clear and must not
+  terminate the session.

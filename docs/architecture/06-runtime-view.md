@@ -16,6 +16,8 @@ generation is computed from the grid text supplied by the page, with no file acc
 
 Source: [`sequence-cli-load-and-next.puml`](diagrams/sequence-cli-load-and-next.puml).
 
+This scenario follows the interactive CLI session defined in ADR-009.
+
 1. The player requests a grid load from the CLI Command Handler.
 2. CLI Grid File I/O reads the plain text file from the File System.
 3. The Game Engine Text Codec parses the text into an in-memory grid, and the
@@ -55,6 +57,10 @@ Source: [`sequence-webui-next.puml`](diagrams/sequence-webui-next.puml).
 4. Flask returns the next-generation grid text in the HTTP response.
 5. The page replaces its current grid text with the returned text and displays the
    generation.
+
+> Note (ADR-008): The concrete Web UI HTTP interface is `POST /next` with form field
+> `grid`; the returned next-generation grid text is rendered inside the page in a form
+> field. The behaviour described here is unchanged.
 
 The same path handles grids up to the 100x100 target from Chapter 1; the engine
 performs only the in-memory computation.
