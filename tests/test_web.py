@@ -394,3 +394,23 @@ def test_web_story_004_s1_given_invalid_grid_file_when_load_then_clear_error(
     assert 'role="alert"' in body
     assert '<pre id="grid"></pre>' in body
     assert "Set-Cookie" not in response.headers
+
+
+def test_web_be_004_1_s1_given_invalid_loaded_file_when_load_then_error_page(
+    tmp_path,
+):
+    # GIVEN
+    (tmp_path / "bad.txt").write_text(".*.\n.X*\n***")
+    app = create_app(tmp_path)
+    client = app.test_client()
+
+    # WHEN
+    response = client.post("/load", data={"name": "bad.txt"})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert 'role="alert"' in body
+    assert "Disallowed grid character" in body
+    assert '<pre id="grid"></pre>' in body
+    assert "Set-Cookie" not in response.headers
