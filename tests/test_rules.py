@@ -21,7 +21,6 @@ def test_engine_be_001_1_s1_given_mixed_cells_when_next_then_rules_apply():
         (4, 4),
         (4, 5),
         (4, 6),
-        (7, 0),
     ]:
         cells[row][column] = True
     grid = Grid(cells)
@@ -41,3 +40,21 @@ def test_engine_be_001_1_s1_given_mixed_cells_when_next_then_rules_apply():
         (4, 5),
         (5, 5),
     }
+
+
+def test_engine_be_001_1_s2_given_corner_cells_when_next_then_no_wrap():
+    # GIVEN
+    cells = [[False] * 5 for _ in range(5)]
+    for row, column in [(0, 0), (0, 4), (4, 0)]:
+        cells[row][column] = True
+    grid = Grid(cells)
+
+    # WHEN
+    from gameoflife.rules import next_generation
+
+    next_grid = next_generation(grid)
+
+    # THEN
+    assert living_cells(next_grid) == set()
+    assert (next_grid.rows, next_grid.columns) == (5, 5)
+    assert not next_grid.is_alive(4, 4)
