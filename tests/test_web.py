@@ -375,3 +375,22 @@ def test_web_be_003_1_s2_given_existing_file_when_save_then_overwritten_no_ask(
     assert 'role="alert"' not in body
     assert 'role="status"' in body
     assert "Set-Cookie" not in response.headers
+
+
+def test_web_story_004_s1_given_invalid_grid_file_when_load_then_clear_error(
+    tmp_path,
+):
+    # GIVEN
+    (tmp_path / "bad.txt").write_text(".*.\n.X*\n***")
+    app = create_app(tmp_path)
+    client = app.test_client()
+
+    # WHEN
+    response = client.post("/load", data={"name": "bad.txt"})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert 'role="alert"' in body
+    assert '<pre id="grid"></pre>' in body
+    assert "Set-Cookie" not in response.headers
