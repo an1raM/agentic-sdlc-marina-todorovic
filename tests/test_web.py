@@ -193,3 +193,22 @@ def test_web_fe_001_1_s1_given_loaded_blinker_when_rendered_then_grid_field_no_j
     assert f">{text}</textarea>" in body
     assert "<script" not in body
     assert "javascript:" not in body
+
+
+def test_web_story_002_s1_given_blinker_grid_when_next_then_next_generation_shown(
+    tmp_path,
+):
+    # GIVEN
+    grid_text = ".....\n..*..\n..*..\n..*..\n....."
+    app = create_app(tmp_path)
+    client = app.test_client()
+
+    # WHEN
+    response = client.post("/next", data={"grid": grid_text})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert ".....\n.....\n.***.\n.....\n....." in body
+    assert list(tmp_path.iterdir()) == []
+    assert "Set-Cookie" not in response.headers
