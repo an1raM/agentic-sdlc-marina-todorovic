@@ -53,7 +53,16 @@ def create_app(grids_dir):
             validate_file_name(name)
         except InvalidFileNameError as error:
             return render_page(grid="", error=str(error))
-        grid_text = grid_file_io.read_text(name)
+        try:
+            grid_text = grid_file_io.read_text(name)
+        except OSError as error:
+            return render_page(
+                grid="", error=f"Cannot read grid file {name!r}: {error}"
+            )
+        except UnicodeDecodeError:
+            return render_page(
+                grid="", error=f"Cannot read grid file {name!r}: not valid UTF-8"
+            )
         try:
             canonical = validate_grid_text(grid_text)
         except InvalidGridError as error:
