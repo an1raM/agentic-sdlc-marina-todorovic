@@ -4,16 +4,9 @@ from gameoflife.codec import InvalidGridError, format_grid, parse
 from gameoflife.grid import Grid
 
 
-def living_cells(grid):
-    return {
-        (row, column)
-        for row in range(grid.rows)
-        for column in range(grid.columns)
-        if grid.is_alive(row, column)
-    }
-
-
-def test_engine_be_002_1_s1_given_valid_text_when_parsed_then_grid_matches():
+def test_engine_be_002_1_s1_given_valid_text_when_parsed_then_grid_matches(
+    living_cells,
+):
     # GIVEN
     text = ".*.\n..*\n***"
 
@@ -26,7 +19,9 @@ def test_engine_be_002_1_s1_given_valid_text_when_parsed_then_grid_matches():
     assert living_cells(grid) == {(0, 1), (1, 2), (2, 0), (2, 1), (2, 2)}
 
 
-def test_engine_be_002_1_s2_given_3x3_grid_when_formatted_then_text_round_trips():
+def test_engine_be_002_1_s2_given_3x3_grid_when_formatted_then_text_round_trips(
+    living_cells,
+):
     # GIVEN
     grid = Grid(
         [

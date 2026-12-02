@@ -5,16 +5,9 @@ from gameoflife.grid_file_io import GridFileIO
 from gameoflife.presenter import TerminalPresenter
 
 
-def living_cells(grid):
-    return {
-        (row, column)
-        for row in range(grid.rows)
-        for column in range(grid.columns)
-        if grid.is_alive(row, column)
-    }
-
-
-def test_cli_be_001_1_s1_given_bare_name_when_loaded_then_grid_is_current(tmp_path):
+def test_cli_be_001_1_s1_given_bare_name_when_loaded_then_grid_is_current(
+    tmp_path, living_cells
+):
     # GIVEN
     text = ".*.\n..*\n***"
     (tmp_path / "glider.txt").write_text(text)
