@@ -1,6 +1,11 @@
+import sys
+from pathlib import Path
+
 from gameoflife.command_handler import CommandHandler
 from gameoflife.grid_file_io import GridFileIO
 from gameoflife.presenter import TerminalPresenter
+
+DEFAULT_GRIDS_DIR = Path("grids")
 
 
 def _read_command(input_stream, presenter):
@@ -17,3 +22,11 @@ def run_session(input_stream, output_stream, grids_dir):
     while handler.handle(_read_command(input_stream, presenter)):
         pass
     return 0
+
+
+def main():
+    return run_session(sys.stdin, sys.stdout, DEFAULT_GRIDS_DIR)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
