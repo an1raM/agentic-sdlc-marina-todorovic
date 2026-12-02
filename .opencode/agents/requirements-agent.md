@@ -107,12 +107,13 @@ Implementation order is INFRA first, then BE, then FE, then the original story e
 ## INFRA Story Requirements
 
 Every original story gets INFRA sub-stories for: deployment, data store, event handling and monitoring, adapted to this architecture:
-- **Deployment**: Docker only, run locally. No AWS, Lambda, DynamoDB, SAM or CloudFormation.
+- **Deployment**: Docker on localhost only. No AWS, Lambda, DynamoDB, SAM or CloudFormation. Follow ADR-007 and Chapter 7, sections 7.2 and 7.3.
   - The image builds from the `Dockerfile` with `docker build -t kata-tests .`
-  - Dependencies are installed from `requirements.txt` during the build.
-  - pytest discovers the tests in `tests/` and imports the code from `src/`.
-  - Tests run inside the container with `docker run --rm kata-tests`.
-  - Docker is the course's build and test environment (Module 4), so reference `Dockerfile` and `.github/workflows/ci.yml` for these scenarios. It does not change how the player runs the application (Chapter 7).
+  - `docker run -p 8000:8000 kata-tests` starts the Flask backend and Web UI on port 8000.
+  - Tests run with `docker run --rm kata-tests pytest tests/`.
+  - The CLI runs with `docker run --rm -it kata-tests python -m gameoflife.cli`.
+  - The `grids/` folder is inside the container; it persists only if mounted with `-v "$(pwd)/grids:/app/grids"`.
+  - Docker is the packaging and run environment. It does not change how the application is designed. Reference `Dockerfile` and `.github/workflows/ci.yml` where relevant.
 - **Data store**: the `grids/` folder of plain text files. There is no database.
 - **Event handling**: the architecture has no events or queues. Write one line saying not applicable and do not invent any.
 - **Monitoring and observability**: only what the architecture defines (error messages shown to the player, Chapter 8). Do not add logging, metrics or tooling the architecture does not describe.
