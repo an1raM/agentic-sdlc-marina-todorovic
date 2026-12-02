@@ -171,3 +171,25 @@ def test_web_be_001_1_s1_given_valid_blinker_when_load_then_grid_rendered(tmp_pa
     assert "Invalid grid file name" not in body
     assert 'role="alert"' not in body
     assert "Set-Cookie" not in response.headers
+
+
+def test_web_fe_001_1_s1_given_loaded_blinker_when_rendered_then_grid_field_no_js(
+    tmp_path,
+):
+    # GIVEN
+    text = ".....\n..*..\n..*..\n..*..\n....."
+    (tmp_path / "blinker.txt").write_text(text)
+    app = create_app(tmp_path)
+    client = app.test_client()
+
+    # WHEN
+    response = client.post("/load", data={"name": "blinker.txt"})
+
+    # THEN
+    body = response.get_data(as_text=True)
+    assert response.status_code == 200
+    assert f'<pre id="grid">{text}</pre>' in body
+    assert 'name="grid"' in body
+    assert f">{text}</textarea>" in body
+    assert "<script" not in body
+    assert "javascript:" not in body
