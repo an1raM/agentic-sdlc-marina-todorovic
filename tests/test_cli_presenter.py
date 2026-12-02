@@ -40,3 +40,16 @@ def test_cli_fe_003_1_s1_given_saved_grid_when_rendered_then_confirmation():
 
     # THEN
     assert output.getvalue() == "Saved saved.txt\n"
+
+
+def test_cli_fe_004_1_s1_given_failure_when_rendered_then_clear_error():
+    # GIVEN
+    output = StringIO()
+    presenter = TerminalPresenter(output)
+
+    # WHEN
+    presenter.show_error("unknown command")
+    presenter.prompt()
+
+    # THEN
+    assert output.getvalue() == "Error: unknown command\n> "
