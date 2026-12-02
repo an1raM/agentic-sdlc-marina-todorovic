@@ -114,3 +114,22 @@ def test_web_be_005_1_s1_given_invalid_and_valid_names_when_load_then_rule_appli
     # THEN it is not rejected for an invalid name
     assert accepted.status_code == 200
     assert "Invalid grid file name" not in accepted.get_data(as_text=True)
+
+
+def test_web_fe_005_1_s1_given_invalid_name_when_rendered_then_error_no_js(
+    tmp_path,
+):
+    # GIVEN
+    app = create_app(tmp_path)
+    client = app.test_client()
+
+    # WHEN
+    response = client.post("/load", data={"name": "../secret.txt"})
+
+    # THEN
+    body = response.get_data(as_text=True)
+    assert response.status_code == 200
+    assert 'role="alert"' in body
+    assert "Invalid grid file name" in body
+    assert "<script" not in body
+    assert "javascript:" not in body
