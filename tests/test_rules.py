@@ -1,4 +1,7 @@
+import builtins
+
 from gameoflife.grid import Grid
+from gameoflife.rules import next_generation
 
 
 def living_cells(grid):
@@ -58,3 +61,29 @@ def test_engine_be_001_1_s2_given_corner_cells_when_next_then_no_wrap():
     assert living_cells(next_grid) == set()
     assert (next_grid.rows, next_grid.columns) == (5, 5)
     assert not next_grid.is_alive(4, 4)
+
+
+def test_engine_be_001_1_s3_given_valid_grid_when_next_then_no_io(monkeypatch):
+    # GIVEN
+    grid = Grid(
+        [
+            [False, True, False],
+            [False, True, False],
+            [False, True, False],
+        ]
+    )
+
+    def fail_on_open(*args, **kwargs):
+        raise AssertionError("unexpected file I/O")
+
+    def fail_on_print(*args, **kwargs):
+        raise AssertionError("unexpected terminal I/O")
+
+    monkeypatch.setattr(builtins, "open", fail_on_open)
+    monkeypatch.setattr(builtins, "print", fail_on_print)
+
+    # WHEN
+    next_grid = next_generation(grid)
+
+    # THEN
+    assert living_cells(next_grid) == {(1, 0), (1, 1), (1, 2)}
