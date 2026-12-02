@@ -414,3 +414,23 @@ def test_web_be_004_1_s1_given_invalid_loaded_file_when_load_then_error_page(
     assert "Disallowed grid character" in body
     assert '<pre id="grid"></pre>' in body
     assert "Set-Cookie" not in response.headers
+
+
+def test_web_fe_004_1_s1_given_invalid_file_load_when_rendered_then_error_no_js(
+    tmp_path,
+):
+    # GIVEN
+    (tmp_path / "bad.txt").write_text(".*.\n.X*\n***")
+    app = create_app(tmp_path)
+    client = app.test_client()
+
+    # WHEN
+    response = client.post("/load", data={"name": "bad.txt"})
+
+    # THEN
+    body = response.get_data(as_text=True)
+    assert response.status_code == 200
+    assert 'role="alert"' in body
+    assert '<pre id="grid"></pre>' in body
+    assert "<script" not in body
+    assert "javascript:" not in body
