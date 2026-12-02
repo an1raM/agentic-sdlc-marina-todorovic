@@ -116,3 +116,24 @@ def test_cli_be_003_1_s2_given_existing_file_when_save_then_overwritten_without_
         (2, 1),
         (2, 2),
     }
+
+
+def test_cli_story_004_s1_given_save_with_separator_when_save_then_rejected_no_write(
+    tmp_path,
+):
+    # GIVEN
+    output = StringIO()
+    grids = tmp_path / "grids"
+    grids.mkdir()
+    handler = CommandHandler(GridFileIO(grids), TerminalPresenter(output))
+    handler.current_grid = parse(".*.\n..*\n***")
+
+    # WHEN
+    result = handler.handle("save ../x")
+
+    # THEN
+    assert result is True
+    assert "Error" in output.getvalue()
+    assert "../x" in output.getvalue()
+    assert list(grids.iterdir()) == []
+    assert not (tmp_path / "x").exists()
