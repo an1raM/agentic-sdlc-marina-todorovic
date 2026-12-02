@@ -1,0 +1,43 @@
+from gameoflife.grid import Grid
+
+
+def living_cells(grid):
+    return {
+        (row, column)
+        for row in range(grid.rows)
+        for column in range(grid.columns)
+        if grid.is_alive(row, column)
+    }
+
+
+def test_engine_be_001_1_s1_given_mixed_cells_when_next_then_rules_apply():
+    # GIVEN
+    cells = [[False] * 8 for _ in range(8)]
+    for row, column in [
+        (1, 1),
+        (1, 2),
+        (2, 1),
+        (2, 2),
+        (4, 4),
+        (4, 5),
+        (4, 6),
+        (7, 0),
+    ]:
+        cells[row][column] = True
+    grid = Grid(cells)
+
+    # WHEN
+    from gameoflife.rules import next_generation
+
+    next_grid = next_generation(grid)
+
+    # THEN
+    assert living_cells(next_grid) == {
+        (1, 1),
+        (1, 2),
+        (2, 1),
+        (2, 2),
+        (3, 5),
+        (4, 5),
+        (5, 5),
+    }
