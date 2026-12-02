@@ -174,3 +174,22 @@ def test_cli_story_004_s4_given_unknown_or_incomplete_when_entered_then_continue
     assert rendered.count("Error") == 4
     assert "Saved" not in rendered
     assert rendered.endswith("> ")
+
+
+def test_cli_story_004_s5_given_no_current_grid_when_next_or_save_then_error(
+    tmp_path,
+):
+    # GIVEN
+    commands = StringIO("next\nsave saved.txt\nquit\n")
+    output = StringIO()
+
+    # WHEN
+    exit_code = run_session(commands, output, tmp_path)
+
+    # THEN
+    rendered = output.getvalue()
+    assert exit_code == 0
+    assert rendered.count("Error") == 2
+    assert "Saved" not in rendered
+    assert not (tmp_path / "saved.txt").exists()
+    assert rendered.endswith("> ")

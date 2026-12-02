@@ -49,12 +49,14 @@ class CommandHandler:
 
     def _next(self):
         if self.current_grid is None:
+            self._presenter.show_error("No current grid loaded; load a grid first")
             return
         self.current_grid = next_generation(self.current_grid)
         self._presenter.show_grid(self.current_grid)
 
     def _save(self, name):
         if self.current_grid is None:
+            self._presenter.show_error("No current grid loaded; load a grid first")
             return
         try:
             self._grid_file_io.write_grid(name, self.current_grid)
