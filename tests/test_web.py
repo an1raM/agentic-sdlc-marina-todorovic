@@ -335,3 +335,21 @@ def test_web_fe_003_1_s1_given_saved_save_when_rendered_then_confirmation_no_js(
     assert 'role="alert"' not in body
     assert "<script" not in body
     assert "javascript:" not in body
+
+
+def test_web_story_003_s2_given_existing_file_when_save_then_overwritten(tmp_path):
+    # GIVEN
+    app = create_app(tmp_path)
+    client = app.test_client()
+    grid_text = ".*.\n..*\n***"
+    (tmp_path / "saved.txt").write_text(".....\n.....\n.....")
+
+    # WHEN
+    response = client.post("/save", data={"name": "saved.txt", "grid": grid_text})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert (tmp_path / "saved.txt").read_text() == grid_text
+    assert "Saved" in body
+    assert "Set-Cookie" not in response.headers
