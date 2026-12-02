@@ -193,3 +193,21 @@ def test_cli_story_004_s5_given_no_current_grid_when_next_or_save_then_error(
     assert "Saved" not in rendered
     assert not (tmp_path / "saved.txt").exists()
     assert rendered.endswith("> ")
+
+
+def test_cli_story_004_s3_given_empty_grid_file_when_load_then_error_continues(
+    tmp_path,
+):
+    # GIVEN
+    (tmp_path / "empty.txt").write_text("")
+    commands = StringIO("load empty.txt\nquit\n")
+    output = StringIO()
+
+    # WHEN
+    exit_code = run_session(commands, output, tmp_path)
+
+    # THEN
+    assert exit_code == 0
+    assert "Error" in output.getvalue()
+    assert "Grid must contain at least one cell" in output.getvalue()
+    assert output.getvalue().endswith("> ")
