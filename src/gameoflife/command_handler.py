@@ -7,7 +7,11 @@ class CommandHandler:
         self.current_grid = None
 
     def handle(self, command):
+        if command is None:
+            return False
         parts = command.split()
+        if parts == ["quit"]:
+            return False
         if len(parts) == 2 and parts[0] == "load":
             grid = self._grid_file_io.read_grid(parts[1])
             self.current_grid = grid
