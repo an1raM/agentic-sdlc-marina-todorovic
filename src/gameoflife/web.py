@@ -10,6 +10,7 @@ from pathlib import Path
 
 from flask import Flask, render_template, request
 
+from gameoflife.codec import parse
 from gameoflife.engine_adapter import next_generation_text, validate_grid_text
 from gameoflife.grid_file_io import GridFileIO, InvalidFileNameError
 
@@ -31,9 +32,9 @@ def validate_file_name(name):
         )
 
 
-def render_page(grid, error=None):
-    """Render the single Web UI page with ``grid`` text and optional ``error``."""
-    return render_template("page.html", grid=grid, error=error)
+def render_page(grid, error=None, message=None):
+    """Render the single Web UI page with grid text, error and confirmation."""
+    return render_template("page.html", grid=grid, error=error, message=message)
 
 
 def create_app(grids_dir):
@@ -68,7 +69,9 @@ def create_app(grids_dir):
             validate_file_name(name)
         except InvalidFileNameError as error:
             return render_page(grid=grid_text, error=str(error))
-        return render_page(grid=grid_text)
+        canonical = validate_grid_text(grid_text)
+        grid_file_io.write_grid(name, parse(canonical))
+        return render_page(grid=canonical, message=f"Saved {name}")
 
     return app
 

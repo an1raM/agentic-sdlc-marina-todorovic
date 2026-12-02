@@ -10,6 +10,9 @@
     {% if error %}
     <p class="error" role="alert">{{ error }}</p>
     {% endif %}
+    {% if message %}
+    <p class="confirmation" role="status">{{ message }}</p>
+    {% endif %}
     <section class="grid" aria-label="Current grid">
       <pre id="grid">{{ grid }}</pre>
     </section>

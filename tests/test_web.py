@@ -274,3 +274,22 @@ def test_web_story_005_s2_given_invalid_name_when_save_then_rejected_no_write(
     assert "Invalid grid file name" in body
     assert list(tmp_path.iterdir()) == []
     assert not (tmp_path.parent / "secret.txt").exists()
+
+
+def test_web_story_003_s1_given_valid_grid_when_save_then_file_written_and_confirmed(
+    tmp_path,
+):
+    # GIVEN
+    app = create_app(tmp_path)
+    client = app.test_client()
+    grid_text = ".*.\n..*\n***"
+
+    # WHEN
+    response = client.post("/save", data={"name": "saved.txt", "grid": grid_text})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert (tmp_path / "saved.txt").read_text() == grid_text
+    assert "Saved" in body
+    assert "Set-Cookie" not in response.headers
