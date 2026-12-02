@@ -44,3 +44,26 @@ def test_web_be_001_1_s2_given_get_root_when_handled_then_empty_grid_and_forms(
     assert 'action="/save"' in body
     assert second.get_data(as_text=True) == body
     assert "Set-Cookie" not in first.headers
+
+
+def test_web_fe_001_1_s2_given_get_root_when_rendered_then_empty_grid_forms_no_js(
+    tmp_path,
+):
+    # GIVEN
+    app = create_app(tmp_path)
+    client = app.test_client()
+
+    # WHEN
+    response = client.get("/")
+
+    # THEN
+    body = response.get_data(as_text=True)
+    assert response.status_code == 200
+    assert body.startswith("<!DOCTYPE html>")
+    assert '<pre id="grid"></pre>' in body
+    assert 'name="grid"' in body and body.count("<textarea") >= 1
+    assert 'action="/load"' in body
+    assert 'action="/next"' in body
+    assert 'action="/save"' in body
+    assert "<script" not in body
+    assert "javascript:" not in body
