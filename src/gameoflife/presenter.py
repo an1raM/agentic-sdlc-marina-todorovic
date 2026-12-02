@@ -10,3 +10,7 @@ class TerminalPresenter:
     def show_grid(self, grid):
         self._output.write(format_grid(grid) + "\n")
         self._output.flush()
+
+    def prompt(self):
+        self._output.write("> ")
+        self._output.flush()
