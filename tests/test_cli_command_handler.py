@@ -155,3 +155,20 @@ def test_cli_be_004_1_s2_given_missing_file_when_load_then_failed_and_active(tmp
     assert "Error" in output.getvalue()
     assert "missing.txt" in output.getvalue()
     assert handler.handle("quit") is False
+
+
+def test_cli_be_004_1_s2_given_undecodable_file_when_load_then_active(tmp_path):
+    # GIVEN
+    (tmp_path / "undecodable.txt").write_bytes(b"\xff")
+    output = StringIO()
+    handler = CommandHandler(GridFileIO(tmp_path), TerminalPresenter(output))
+
+    # WHEN
+    result = handler.handle("load undecodable.txt")
+
+    # THEN
+    assert result is True
+    assert handler.current_grid is None
+    assert "Error" in output.getvalue()
+    assert "undecodable.txt" in output.getvalue()
+    assert handler.handle("quit") is False

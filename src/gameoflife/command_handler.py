@@ -34,6 +34,11 @@ class CommandHandler:
         except OSError as error:
             self._presenter.show_error(f"Cannot read grid file {name!r}: {error}")
             return
+        except UnicodeDecodeError:
+            self._presenter.show_error(
+                f"Cannot read grid file {name!r}: text is not valid UTF-8"
+            )
+            return
         except InvalidGridError as error:
             self._presenter.show_error(str(error))
             return
