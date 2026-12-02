@@ -137,3 +137,22 @@ def test_cli_story_004_s2_given_missing_file_when_load_then_error_and_continues(
     assert "Error" in output.getvalue()
     assert "missing.txt" in output.getvalue()
     assert output.getvalue().endswith("> ")
+
+
+def test_cli_story_004_s3_given_invalid_file_when_load_then_error_and_continues(
+    tmp_path,
+):
+    # GIVEN
+    (tmp_path / "invalid.txt").write_text(".*.\n.X*\n***")
+    commands = StringIO("load invalid.txt\nquit\n")
+    output = StringIO()
+
+    # WHEN
+    exit_code = run_session(commands, output, tmp_path)
+
+    # THEN
+    assert exit_code == 0
+    assert "Error" in output.getvalue()
+    assert "X" in output.getvalue()
+    assert "***" not in output.getvalue()
+    assert output.getvalue().endswith("> ")

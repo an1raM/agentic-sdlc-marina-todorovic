@@ -1,3 +1,4 @@
+from gameoflife.codec import InvalidGridError
 from gameoflife.grid_file_io import InvalidFileNameError
 from gameoflife.rules import next_generation
 
@@ -32,6 +33,9 @@ class CommandHandler:
             return
         except OSError as error:
             self._presenter.show_error(f"Cannot read grid file {name!r}: {error}")
+            return
+        except InvalidGridError as error:
+            self._presenter.show_error(str(error))
             return
         self.current_grid = grid
         self._presenter.show_grid(grid)
