@@ -506,3 +506,21 @@ def test_web_story_004_s3_given_invalid_grid_on_next_when_next_then_clear_error(
     assert '<pre id="grid">.*.\n.X*\n***</pre>' in body
     assert 'role="status"' not in body
     assert "Set-Cookie" not in response.headers
+
+
+def test_web_be_004_1_s3_given_invalid_grid_when_next_then_error_page(tmp_path):
+    # GIVEN
+    app = create_app(tmp_path)
+    client = app.test_client()
+    grid_text = ".*.\n.X*\n***"
+
+    # WHEN
+    response = client.post("/next", data={"grid": grid_text})
+
+    # THEN
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert 'role="alert"' in body
+    assert "Disallowed grid character" in body
+    assert list(tmp_path.iterdir()) == []
+    assert "Set-Cookie" not in response.headers
