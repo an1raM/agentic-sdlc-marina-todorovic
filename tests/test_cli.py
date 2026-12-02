@@ -211,3 +211,22 @@ def test_cli_story_004_s3_given_empty_grid_file_when_load_then_error_continues(
     assert "Error" in output.getvalue()
     assert "Grid must contain at least one cell" in output.getvalue()
     assert output.getvalue().endswith("> ")
+
+
+def test_cli_story_004_given_loaded_blinker_when_save_dot_then_error_and_quit(
+    tmp_path,
+):
+    # GIVEN
+    (tmp_path / "blinker.txt").write_text(".....\n..*..\n..*..\n..*..\n.....\n")
+    commands_text = "load blinker.txt\nsave .\nquit\n"
+    commands = StringIO(commands_text)
+    output = StringIO()
+
+    # WHEN
+    exit_code = run_session(commands, output, tmp_path)
+
+    # THEN
+    rendered = output.getvalue()
+    assert any("Error:" in line for line in rendered.splitlines())
+    assert exit_code == 0
+    assert commands.tell() == len(commands_text)
