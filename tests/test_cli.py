@@ -33,3 +33,24 @@ def test_cli_story_001_s2_given_quit_or_eof_when_run_then_exit_code_zero(monkeyp
     # THEN
     assert quit_exit_code == 0
     assert eof_exit_code == 0
+
+
+def test_cli_story_002_s1_given_loaded_blinker_when_next_then_next_grid_is_printed(
+    tmp_path,
+):
+    # GIVEN
+    blinker = ".....\n..*..\n..*..\n..*..\n....."
+    (tmp_path / "blinker.txt").write_text(blinker)
+    commands = StringIO("load blinker.txt\nnext\nquit\n")
+    output = StringIO()
+
+    # WHEN
+    exit_code = run_session(commands, output, tmp_path)
+
+    # THEN
+    next_grid = ".....\n.....\n.***.\n.....\n....."
+    assert exit_code == 0
+    assert blinker in output.getvalue()
+    assert next_grid in output.getvalue()
+    assert [path.name for path in tmp_path.iterdir()] == ["blinker.txt"]
+    assert (tmp_path / "blinker.txt").read_text() == blinker
