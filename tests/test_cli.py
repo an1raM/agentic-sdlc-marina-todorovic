@@ -118,3 +118,22 @@ def test_cli_story_003_s2_given_existing_file_when_save_then_overwritten(
     assert (tmp_path / "saved.txt").read_text() == text
     assert "Saved saved.txt" in output.getvalue()
     assert (tmp_path / "glider.txt").read_text() == text
+
+
+def test_cli_story_004_s2_given_missing_file_when_load_then_error_and_continues(
+    tmp_path,
+):
+    # GIVEN
+    grids = tmp_path / "grids"
+    grids.mkdir()
+    commands = StringIO("load missing.txt\nquit\n")
+    output = StringIO()
+
+    # WHEN
+    exit_code = run_session(commands, output, grids)
+
+    # THEN
+    assert exit_code == 0
+    assert "Error" in output.getvalue()
+    assert "missing.txt" in output.getvalue()
+    assert output.getvalue().endswith("> ")
