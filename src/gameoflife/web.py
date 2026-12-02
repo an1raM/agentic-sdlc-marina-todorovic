@@ -41,7 +41,6 @@ def create_app(grids_dir):
     """Create the Flask application serving grids from ``grids_dir``."""
     app = Flask(__name__)
     grid_file_io = GridFileIO(grids_dir)
-    app.grid_file_io = grid_file_io
 
     @app.get("/")
     def index():
