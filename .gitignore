@@ -1,1 +1,5 @@
 .venv/
+docs/_build/
+docs/README.md
+__pycache__/
+*.pyc

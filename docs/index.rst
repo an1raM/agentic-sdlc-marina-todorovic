@@ -1,39 +1,44 @@
-Agentic SDLC: Building a Software Factory
-=========================================
+Game of Life Kata
+=================
 
-.. raw:: html
-
-   <pre style="color:#3fb950;font-size:10px;line-height:1.2;opacity:0.7;overflow-x:auto;background:transparent;border:none;padding:0;margin-bottom:32px;">
-   AGENTIC SDLC :: SOFTWARE FACTORY
-   </pre>
-   <p style="color:#6e7681;font-family:'JetBrains Mono',monospace;font-size:13px;margin-bottom:40px;"><span style="color:#3fb950;">$</span> labsoft-ai course --status=baseline</p>
-
-3-week master's course where students build specialized agents
-that automate each phase of the software development lifecycle, then use
-those agents together to build a real application.
-
-.. tip::
-   This course is grounded in **Context Engineering**, **Harness Engineering**,
-   and **Spec-Driven Development**. Each module teaches a software development
-   process, then has students encode it as context, harness, and loops around an agent (run in Kiro CLI, Pi, or OpenCode).
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Course Modules
-
-   modules/intro
-   modules/module-1-git
-   modules/module-2-architecture
-   modules/module-3-requirements
-   modules/module-4-cicd
-   modules/module-5-tdd-bdd
-   modules/module-6-project
+Conway's Game of Life on a fixed-size grid, with a command-line interface and a
+Web UI. This site documents the architecture (arc42), the user stories and the
+project overview.
 
 .. toctree::
    :maxdepth: 2
-   :caption: Resources
+   :caption: Overview:
 
-   kiro
-   pi
-   opencode
-   tracker
+   README
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Architecture:
+
+   architecture/01-introduction-and-goals
+   architecture/02-constraints
+   architecture/03-context-and-scope
+   architecture/04-solution-strategy
+   architecture/05-building-block-view
+   architecture/06-runtime-view
+   architecture/07-deployment-view
+   architecture/08-cross-cutting-concepts
+   architecture/09-architecture-decisions
+   architecture/10-quality-requirements
+   architecture/11-risks-and-technical-debts
+   architecture/12-glossary
+
+.. toctree::
+   :maxdepth: 2
+   :caption: User Stories:
+
+   user-stories/README
+   user-stories/engine
+   user-stories/cli
+   user-stories/web
+
+Indices and tables
+==================
+
+* :ref:`genindex`
+* :ref:`search`
