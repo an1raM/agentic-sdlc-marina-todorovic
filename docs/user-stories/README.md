@@ -46,5 +46,5 @@ These are architecture-open points; stories must not invent behavior for them:
 
 - Q-2 performance verification has no specified reference hardware or measurement method (`docs/architecture/10-quality-requirements.md` §10.3).
 - "Clear error message" wording is not specified (`docs/architecture/10-quality-requirements.md` §10.3).
-- ADR-002 format edge cases such as empty grid files are not fully specified (`docs/architecture/11-risks-and-technical-debts.md` R-4).
+- ADR-002 format edge cases other than empty grid files are not fully specified; empty files are rejected with a clear error (`docs/architecture/11-risks-and-technical-debts.md` R-4, resolved).
 - Deployment specifics such as OS, ports, browser support, and packaging are not specified (`docs/architecture/07-deployment-view.md` §7.3).
