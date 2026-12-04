@@ -8,16 +8,16 @@ one given: a grid up to 100x100 produces the next generation in under 1 second.
 
 | Quality goal | Aspect | Source | Priority |
 | --- | --- | --- | --- |
-| Rules consistency | Same input yields the same generation in the CLI and the Web UI. | Chapter 1; ADR-001 | Not specified |
-| Performance | Next generation for a grid up to 100x100 in under 1 second. | Chapter 1 decision 4 | Not specified |
-| Robustness | Invalid grid files are rejected with a clear error message. | Chapter 1 F-6 and decision 4; ADR-002 | Not specified |
-| Input validation | Invalid Web UI file names are rejected with a clear error; only `grids/` is accessed. | ADR-006 | Not specified |
+| Rules consistency | Same input yields the same generation in the CLI and the Web UI. | Chapter 1; ADR-001 | High |
+| Performance | Next generation for a grid up to 100x100 in under 1 second. | Chapter 1 decision 4 | Medium |
+| Robustness | Invalid grid files are rejected with a clear error message. | Chapter 1 F-6 and decision 4; ADR-002 | High |
+| Input validation | Invalid Web UI file names are rejected with a clear error; only `grids/` is accessed. | ADR-006 | High |
 | Testability | The rules can be unit tested in isolation, without I/O. | Chapter 1; ADR-001 | Not specified |
 | Simplicity | The smallest design that meets the kata's needs. | Chapter 1; architectural principles | Not specified |
 | Human-readable persistence | Grids are stored as plain text that can be read and diffed by a person. | Chapter 1; ADR-001 and ADR-002 | Not specified |
 
-No relative priorities between these goals were specified in the available material,
-so none are assumed here.
+Priorities were set (High: rules consistency, robustness, input validation; Medium:
+performance); Testability, Simplicity and Human-readable persistence remain unspecified.
 
 ## 10.2 Quality Scenarios
 
