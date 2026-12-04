@@ -145,6 +145,10 @@ python -m sphinx -b html docs docs/_build/html
 - The Web UI uses Flask's built-in server, which is fine for local use but not meant
   for production. Error pages are returned with HTTP status 200.
 
+## Author
+
+Marina Todorovic ([an1raM](https://github.com/an1raM)) - Agentic SDLC Software Factory course, Module 6 final project.
+
 ## License
 
 Released under the MIT License. See the `LICENSE` file.
